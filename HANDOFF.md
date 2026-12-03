@@ -10,8 +10,8 @@ For the next AI (Claude Code, Codex or Hermes) picking up tstack. Labels follow 
 
 | Item | Where | State |
 | --- | --- | --- |
-| tstack v0.1.0 repo (one commit on `main`) | `TradingHarness\tstack\tstack.bundle` on the PC, and `/mnt/project-files/tstack/tstack.bundle` in the Claude project | [CONFIRMED] Not on GitHub yet. Restore with `git clone tstack.bundle tstack`. 18 tests pass. `claude plugin validate` passes with warnings for no icon and no LICENSE. |
-| GitHub home for tstack | `TheProfitProphets/tstack` (private) | [CONFIRMED] Owner chose a new private repo on 2026-12-03. [CONFIRMED] Not created yet: the Claude cloud session cannot create repos in the org. The owner creates it empty, then pushes the bundle (see Next steps). |
+| tstack v0.1.0 repo | https://github.com/amirmomeni177/tstack (private), cloned on the PC at `TradingHarness\tstack\tstack-repo` | [CONFIRMED] Pushed 2026-12-03. 18 tests pass. `claude plugin validate` passes with warnings for no icon and no LICENSE. |
+| GitHub home for tstack | `amirmomeni177/tstack` (private) | [CONFIRMED] Created 2026-12-03 in the owner's personal account, because the Claude cloud session cannot create repos. Can be transferred to TheProfitProphets later. Local clone on the PC: `TradingHarness\tstack\tstack-repo`. |
 | `TheProfitProphets/journaling` | GitHub `main` at `80c9161` | [CONFIRMED] Unchanged by tstack work. Keeps the `trading-journaling` skill that tstack follows. This handoff is also on branch `claude/project-thread-tcfug6` as `HANDOFF-tstack.md`. |
 | `TheProfitProphets/trading-integrations` | GitHub `main` at `1dfcd32` | [CONFIRMED] Unchanged. Provides the read-only MT5, Alpaca and OpenMarket MCP connections tstack calls. |
 | ICT Models B/A playbook v1 | `tstack/playbooks/ict-models-b-a-v1.md` | [CONFIRMED] Transcribed from `03_TRADING_LOGIC.md`. No rules added. Every UNKNOWN there stays UNKNOWN. |
@@ -69,14 +69,8 @@ tstack/
 
 ## Next steps
 
-1. Owner creates an empty private repo `TheProfitProphets/tstack` (no README). Then from `TradingHarness\tstack`:
-   ```powershell
-   git clone tstack.bundle tstack-repo
-   cd tstack-repo
-   git remote set-url origin https://github.com/TheProfitProphets/tstack.git
-   git push -u origin main
-   ```
-2. Install in Claude Code: `/plugin marketplace add TheProfitProphets/tstack`, then `/plugin install tstack@tstack` and `/plugin install trading-journaling@tstack`.
+1. Done 2026-12-03: `amirmomeni177/tstack` exists and `main` holds this code. Work from `TradingHarness\tstack\tstack-repo` on the PC, or clone it from GitHub.
+2. Install in Claude Code: `/plugin marketplace add amirmomeni177/tstack`, then `/plugin install tstack@tstack` and `/plugin install trading-journaling@tstack`.
 3. Add the trading-integrations MCP servers to the project's `.mcp.json` (its `clients/claude.mcp.json.example`).
 4. Run `/tstack:trade` on one real closed MT5 trade and record what broke.
 5. Decide which parts of `trade-journal-coach` to fold into tstack, and whether to add a Codex manifest (`.codex-plugin/plugin.json`).
@@ -85,7 +79,6 @@ tstack/
 ## Checks
 
 ```powershell
-cd tstack-repo
 python -m unittest discover -s tests   # expect: Ran 18 tests ... OK
 claude plugin validate .               # expect: Validation passed with warnings
 ```

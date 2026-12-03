@@ -5,12 +5,12 @@ Trade stack: a Claude Code plugin that journals a trade from a screenshot, pulls
 ## Install
 
 ```
-/plugin marketplace add TheProfitProphets/tstack
+/plugin marketplace add amirmomeni177/tstack
 /plugin install tstack@tstack
 /plugin install trading-journaling@tstack
 ```
 
-Both repositories are private, so the machine needs GitHub access to TheProfitProphets (for example `gh auth login`).
+All three repositories are private, so the machine needs GitHub access to amirmomeni177/tstack and TheProfitProphets (for example `gh auth login`).
 
 ## Commands
 
