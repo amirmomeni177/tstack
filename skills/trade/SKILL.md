@@ -10,7 +10,7 @@ Turn one trade into a verified journal record. The shortest input is enough: a p
 
 Labels: **CONFIRMED** comes from a broker fill, a chart you read, or the trader. **UNKNOWN** has no evidence yet. Never fill an UNKNOWN with a guess, a default, or a price you did not read. Rules for evidence, research and review are in [record rules](../../shared/record-rules.md); the journal structure is in [journal schema](../../shared/journal-schema.md). If the `trading-journaling` skill is also installed, follow it where it is stricter.
 
-Reply in the trader's language and keep the reply short. Detail goes into the journal.
+Reply in the trader's language as set in [trader settings](../../shared/journal-schema.md#trader-settings); without a setting, use the language the trader writes in. Keep the reply short. Detail goes into the journal.
 
 ## The trade packet
 

@@ -14,7 +14,7 @@ Keep this exact heading, field order, labels and one-line visual format. Values 
 🟨 Location: [4H zone/location; state missing evidence]
 ⛔ Permission: [No Trade yet / complete setup readiness]
 📊 Grade: [grade + raw score/100]
-💰 Risk: [recommended account risk %]
+💰 Risk: [risk % from the trader's playbook, or `not set in playbook`]
 ⏰ Next caution: [verified event + ET and user's local time, or unverified]
 ```
 

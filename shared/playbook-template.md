@@ -35,7 +35,7 @@ Supersedes: <previous version, or none>
 - M1 <partials, break-even, trailing, time exit>
 
 ## 6. Risk
-- R1 <risk per trade, per grade if graded>
+- R1 <risk per trade for each grade, such as `A+ x%, A y%`, with the trader's own numbers>
 - R2 <daily loss limit, max trades, stop-after rule>
 
 ## 7. Grading
@@ -63,5 +63,6 @@ Supersedes: <previous version, or none>
 
 - **Use the version in force at the trade.** A trade keeps the playbook name and version it was graded against. A later version is a separate comparison, never a regrade.
 - **Changes make a new version.** Never edit an Active playbook in place. Write the new version, set the old one to Retired, and add a changelog line.
-- **Grade only what the playbook defines.** If grading criteria or risk are UNKNOWN, report the checklist result and leave the grade or risk open.
+- **Grade only what the playbook defines.** If grading criteria are UNKNOWN, report the checklist result and leave the grade open.
+- **Risk comes only from the playbook.** No skill assumes a risk percentage. If the Risk section is UNKNOWN, ask the trader once and give results in R until they answer.
 - **Record checks by rule ID**, such as `E1 pass, E2 pass, E3 fail, S1 unknown`.
