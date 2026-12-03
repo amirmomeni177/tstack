@@ -1,34 +1,57 @@
 # tstack
 
-Trade stack: a Claude Code plugin that journals a trade from a screenshot, pulls the fills and candles, researches the day, saves it to the journal, and coaches with weekly and monthly reviews and what-if replays.
+Trade stack: your own strategy, journal and coach in your own Notion. Write your strategy once as a playbook, get a briefing before the session, journal a trade from a screenshot and a short note (or from broker fills), and get weekly and monthly reviews that measure how well you follow your own rules. Any method works, not only ICT.
+
+The same skills run on the computer in Claude Code and in the Claude phone, desktop and web apps.
+
+## Skills
+
+| Skill | Claude Code | What it does |
+| --- | --- | --- |
+| setup | `/tstack:setup` | Creates the journal in your Notion and writes your strategy as a playbook, from your notes or by interview. Changes make a new version. |
+| brief | `/tstack:brief` | Pre-session briefing: news and research stack, cross-asset checks, event risk, and setups from your playbook. |
+| trade | `/tstack:trade` | Journals one trade from a screenshot and a note, or a position ID. Checks it rule by rule against your playbook, researches the day, saves it and returns a receipt. |
+| what-if | `/tstack:what-if` | Replays a closed trade with other stops, targets, breakeven or time rules, in R, with [scripts/whatif.py](scripts/whatif.py). From a screenshot alone it gives a labeled estimate. |
+| review | `/tstack:review` | Weekly or monthly review: results in R, adherence per playbook rule, habits, what-if totals, and rule candidates. |
+
+In the Claude apps, ask in plain words ("journal this trade", "daily briefing", "weekly review"); the skill is picked by its description.
 
 ## Install
+
+**Claude Code (computer):**
 
 ```
 /plugin marketplace add amirmomeni177/tstack
 /plugin install tstack@tstack
-/plugin install trading-journaling@tstack
 ```
 
-tstack is public. The `trading-journaling` plugin comes from the private TheProfitProphets/journaling repository, so only machines with access to it (for example after `gh auth login` and `gh auth setup-git`) can install it. Without it, `/tstack:what-if` works on its own, while `/tstack:trade` and `/tstack:review` lose the journaling rules they follow.
+**Claude apps (phone, desktop, web):** build the ZIPs, then on claude.ai go to Settings → Capabilities, turn on code execution, and under Skills upload each `tstack-*.zip`. Account skills belong to the account, so they should also appear in the phone app; this is not yet tested.
 
-## Commands
+```
+python scripts/build_skills.py
+```
 
-| Command | What it does |
+**Both:** connect Notion. Then run setup (`/tstack:setup`, or "set up my trading journal" in the app).
+
+## Where things live
+
+| Piece | Where |
 | --- | --- |
-| `/tstack:trade` | Journals one trade from a screenshot or position ID. Pulls fills and 1m to 1D candles, researches the day, grades it against the playbook, runs what-ifs, saves it to the journal, and returns a receipt. |
-| `/tstack:what-if` | Replays a closed trade on its candles with other stops, targets, breakeven or time rules, in R. [scripts/whatif.py](scripts/whatif.py) does the replay. |
-| `/tstack:review` | Weekly or monthly coaching review: results in R, ranked habits, playbook compliance, what-if totals, and rule candidates that meet the 10-session bar. |
+| Skills | [skills/](skills/), one folder each. The plugin and the ZIPs are built from the same folders. |
+| Shared rules | [shared/](shared/): journal schema, playbook template, how the active playbook is loaded, evidence and review rules. Packed into every ZIP. |
+| Example playbooks | [ICT Models B/A v1](playbooks/ict-models-b-a-v1.md) and [LCP v1](playbooks/lcp-v1.md). Used only when a trader picks one. |
+| Your journal and playbooks | Your Notion: Playbooks, Trading Sessions, Trades, Trade Research, Trading Reviews. See [journal schema](shared/journal-schema.md). |
 
-## How the pieces fit
+## Optional connections
 
-| Repository | Role |
-| --- | --- |
-| tstack (this one) | The pipeline commands, the what-if engine, and the default playbook [ict-models-b-a v1](playbooks/ict-models-b-a-v1.md). |
-| [journaling](https://github.com/TheProfitProphets/journaling) | The `trading-journaling` skill: what a complete record is, the research contract, and the Notion binding. tstack follows it. |
-| [trading-integrations](https://github.com/TheProfitProphets/trading-integrations) | Read-only MCP connections to MT5, Alpaca and OpenMarket. Add them to the project's `.mcp.json` with its Claude example. |
+None is required; each one upgrades the evidence.
 
-The journal is Notion through its connector.
+| Connection | Gives | Where |
+| --- | --- | --- |
+| MT5 bridge (`tpp-mt5-readonly`) | Exact fills, stops and candles | Claude Code on Windows only, from [trading-integrations](https://github.com/TheProfitProphets/trading-integrations) (private) |
+| OpenMarket | Chart views and screenshots | Claude Code and the Claude apps |
+| Alpaca market data | US ETF bars and news as proxy context | Use read-only tools only |
+| `trading-journaling` | The owner's stricter journaling rules | `/plugin install trading-journaling@tstack` (private repository) |
 
 ## Not connected yet
 

@@ -82,3 +82,11 @@ tstack/
 python -m unittest discover -s tests   # expect: Ran 18 tests ... OK
 claude plugin validate .               # expect: Validation passed with warnings
 ```
+
+## 2026-12-03 update: one set of skills for computer and phone (branch `claude/account-skill-mobile`)
+
+- [CONFIRMED] Skills are `setup`, `brief`, `trade`, `what-if`, `review` under `skills/`. Claude Code loads them as the plugin; `scripts/build_skills.py` packs the same folders as `tstack-<skill>.zip` account skills for the Claude apps, with `shared/`, `playbooks/` and `whatif.py` inside and links rewritten. Tests check every ZIP link resolves.
+- [CONFIRMED] Strategy is user-defined: a Playbooks database in the trader's Notion, one page per version, in `shared/playbook-template.md` with rule IDs. `trade`, `review` and `brief` load it with `shared/playbook-loading.md`; no built-in default method. ICT B/A and LCP are examples only.
+- [CONFIRMED] `brief` is ported from the owner's `market-daily-briefing` (Library copy). Removed: sync-maintenance section, Trading Performance OS hand-off, personal Notion URLs, fixed Europe/Berlin timezone. Kept: English-only output and the 0.50/0.35/0.20% fallback risk schedule, which conflicts with the UNKNOWN risk in the ICT playbook; owner to decide.
+- [CONFIRMED] tstack no longer depends on the private `trading-journaling` skill; it is optional and followed where stricter.
+- [UNKNOWN] Account skills on the phone, and Notion image upload from chat, are untested.
