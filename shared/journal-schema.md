@@ -8,6 +8,16 @@ The journal holds five things: the trader's playbooks, sessions, trades, one res
 2. Fetch each one's live schema. Use the property names you find, even when they differ from the table below. Map each field below to the closest existing property. Put anything with no matching property in the page body under a heading of the same name.
 3. If none exists, offer the `setup` skill, which creates them after the trader says yes.
 
+## Trader settings
+
+A short `Settings` section on the `Trading Journal` page, set by the trader (the `setup` skill asks for it):
+
+- Reply language: such as English, فارسی, or "same as I write".
+- Timezone: a named zone such as `Europe/Berlin`.
+- Account currency.
+
+Skills reply in the set language; without one, in the language the trader writes in. Risk is not a setting here: it lives in each playbook's Risk section.
+
 ## Setup
 
 Create a parent page `Trading Journal`, then the five databases under it with these properties. Select options are the starting set; the trader can add more.

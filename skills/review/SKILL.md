@@ -20,4 +20,4 @@ A review reads the journal. It does not change past records. It saves one review
 
 6. **Rule candidates.** List each mistake with the number of separate sessions it appeared in. When it meets the playbook's own change rule (section 10; 10 sessions if it says nothing), propose it for the next playbook version and offer the `setup` skill to write that version after the trader approves. Below 10, keep it as an observation with its count.
 
-7. **Deliver.** In the trader's language: the headline in three lines, the tables, the best and worst habit each with one example trade link, the rule candidate list, and one focus for the next period. For a monthly review, compare against the weekly reviews in that month.
+7. **Deliver.** In the trader's language (see [trader settings](../../shared/journal-schema.md#trader-settings)): the headline in three lines, the tables, the best and worst habit each with one example trade link, the rule candidate list, and one focus for the next period. For a monthly review, compare against the weekly reviews in that month.

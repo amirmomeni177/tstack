@@ -6,7 +6,7 @@ argument-hint: "[session] [chart screenshots, levels, notes]"
 
 ## Output language
 
-Write all user-facing responses, reports, cards, explanations, and saved prose in English. Do not switch to Persian based on the input language. Preserve exact identifiers, code, source quotations, and required external schema values when translating them would change their meaning; explain them in English.
+Reply in the trader's language as set in [trader settings](../../shared/journal-schema.md#trader-settings); without a setting, use the language the trader writes in. Keep market terms, tickers, identifiers, code and source quotations as written.
 
 # Brief
 
@@ -31,7 +31,7 @@ Load the trader's active playbook as in [load the active playbook](../../shared/
 
 Produce a decision-focused, mobile-friendly briefing that complements the user's analysis rather than narrating every candle. Focus on Weekly/Daily bias, regime, market causality, institutional narrative, leaders/laggards, multi-day changes, and forward scenarios. Write the fundamental section like an independent financial journalist: compare sources, separate fact from interpretation, challenge the dominant narrative, explain what the market appears to price and may be mispricing, and identify evidence that could change the view.
 
-Make the outlook forward-aware, with clear horizons, drivers, confirmation, and invalidation. Give an actionable, signal-style directional read through the Market Now card, while distinguishing market direction from entry readiness. Never present a prediction as certain or bypass the model gate. Write all briefings, explanations, cards, and saved artifacts in English. Deliver the briefing directly in chat; journal creation and export are outside this skill.
+Make the outlook forward-aware, with clear horizons, drivers, confirmation, and invalidation. Give an actionable, signal-style directional read through the Market Now card, while distinguishing market direction from entry readiness. Never present a prediction as certain or bypass the model gate. Deliver the briefing directly in chat; journal creation and export are outside this skill.
 
 Use the user-approved Option B presentation. Read [Briefing Presentation](references/briefing-presentation.md) before rendering any briefing: preserve every field in **YOUR SESSION AT A GLANCE**, combine market state and overnight/today's narrative into one compact reporter-style **THE BIG PICTURE**, and use purposeful stickers, bold highlights, and compact tables throughout. Presentation changes never change the evidence, grade, risk, or trade permission.
 
@@ -83,15 +83,15 @@ Whenever the user provides chart pictures, return annotated copies of those same
 A briefing is analysis only. It reads the trader's journal when one is connected (see Notion Coach Memory below) and never writes to it unless the trader asks to save or lock it.
 
 - When the trader asks to save, find or create the matching session in the journal described in [the journal schema](../../shared/journal-schema.md) and store the briefing on that Session record. Never create a Trade to hold a briefing.
-- Use the trader's approved risk basis and grade schedule from their playbook when it differs from this skill's fallback.
+- Risk per grade comes only from the trader's playbook. This skill has no default risk.
 - A later `/tstack:trade` review of the same session reads this briefing as the pre-session prediction. Keep its timestamp.
 - Never treat QQQ/SPY/DIA or another stock proxy as NQ/ES/YM technical evidence. Proxies belong only in labeled cross-market context.
 - If futures evidence is absent, still render every Full Briefing section with explicit data-gap labels and `No Trade`; do not substitute a shorter report.
 
 ## Tone and terminology
 
-- Write human-facing explanations in English, directly and coach-like.
-- Market-heavy lines may be entirely in English to preserve readability.
+- Write human-facing explanations in the trader's language, directly and coach-like.
+- Market-heavy lines may keep English market terms for readability.
 - Keep names and terms such as S&P 500, NQ, ES, YM, BTC, ETH, CPI, NFP, FOMC, DXY, VIX, FVG, IFVG, Order Block, CISD, MSS, SMT, BOS, CHoCH, and Leader/Laggard unchanged.
 - Do not teach generic ICT, add motivational filler, or include decorative analysis.
 - Provide a concise signal-style directional read with the Market Now card. Complete model confirmation is required for Clear Long/Short readiness; use Mixed or No Trade when evidence is incomplete. Never promise a future move.
@@ -108,7 +108,7 @@ A briefing is analysis only. It reads the trader's journal when one is connected
 
 ### Briefing defaults
 
-- Default report timezone: use the trader's named timezone from the journal or the conversation; if none is known, ask once and use `America/New_York` until answered. Show the corresponding ET time.
+- Default report timezone: use the timezone in [trader settings](../../shared/journal-schema.md#trader-settings) or the conversation; if none is known, ask once and use `America/New_York` until answered. Show the corresponding ET time.
 - Use the actual observation cutoff; do not label an older screenshot or an assumed morning time as the current time.
 - Overnight window: previous US cash close to briefing generation time. State the comparison basis for each move.
 - Primary markets: NQ, ES, and YM.
@@ -435,12 +435,7 @@ Caps:
 - Mid-range without a clear draw: downgrade by at least one grade.
 - SMT alone: cannot score above C.
 
-Conservative default risk, only for a complete setup and unless the user's cap is lower:
-
-- A+: 0.50% account risk
-- A: 0.35%
-- B: 0.20%
-- C or Skip: 0.00%
+Risk per grade comes only from the trader's playbook (its Risk section). This skill never assumes a percentage. If the playbook sets none, ask the trader once; until they answer, show the grade and R-multiples and write `Risk: not set in playbook`. C or Skip always means no new entry.
 
 Do not calculate dollar risk without account size; use R-multiples.
 

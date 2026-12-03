@@ -8,7 +8,7 @@ argument-hint: "[journal | playbook] [strategy text or notes]"
 
 Everything lives in the trader's own Notion: the journal and the strategy. The other skills (`trade`, `review`, `brief`) read the strategy from there at run time, so the trader changes the strategy in one place.
 
-Reply in the trader's language. Write the playbook in the language the trader wants it saved in; keep rule IDs and market terms as written.
+Reply in the trader's language as set in [trader settings](../../shared/journal-schema.md#trader-settings); without a setting, use the language the trader writes in. Write the playbook in the language the trader wants it saved in; keep rule IDs and market terms as written.
 
 ## 1. Journal
 
@@ -17,12 +17,14 @@ Reply in the trader's language. Write the playbook in the language the trader wa
 3. If none exist, ask once: "Shall I create the tstack journal in your Notion?" On yes, create the parent page and the five databases from [the schema](../../shared/journal-schema.md#setup), with their relations. Reopen each and confirm the properties.
 4. Without Notion, explain the Markdown journal at the end of the schema and give the trader a starter file.
 
+5. **Trader settings.** Ask once for the reply language, timezone and account currency, and save them as in [trader settings](../../shared/journal-schema.md#trader-settings). Accept "same as I write" for the language.
+
 ## 2. Playbook
 
 Goal: one page per playbook version in the Playbooks database, its body in the [playbook template](../../shared/playbook-template.md).
 
 1. **Take what the trader already has.** A written strategy, notes, a course summary, screenshots of their rules, or an existing playbook page. Read it fully and map each statement into the template sections, giving each rule a stable ID.
-2. **Interview for the gaps,** a few questions at a time, in this order: markets and timeframes, how direction is decided, the setup checklist in order, the exact entry trigger, stop and invalidation, targets and management, risk per trade and per day, how an A setup differs from a B or C, when not to trade, and what to prepare before a session. Accept "not decided yet"; that section stays **UNKNOWN**.
+2. **Interview for the gaps,** a few questions at a time, in this order: markets and timeframes, how direction is decided, the setup checklist in order, the exact entry trigger, stop and invalidation, targets and management, risk per trade for each grade and per day (a number the trader chooses; never suggest a default), how an A setup differs from a B or C, when not to trade, and what to prepare before a session. Accept "not decided yet"; that section stays **UNKNOWN**.
 3. **Use the trader's words.** Tighten wording only to make a rule checkable, such as "a 15m close above the level", and show the trader every rule you reworded. Never add a rule, indicator, threshold or risk number they did not state.
 4. **Show the draft** with its rule IDs and the UNKNOWN list. Save only after the trader approves it.
 5. **Save** as a new page with `Status = Active` (or Draft if the trader says so), Version, Instruments and Effective From. Reopen it and confirm the body and properties.
