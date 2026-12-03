@@ -134,6 +134,19 @@ class Render(unittest.TestCase):
         self.assertIn("test &amp; title", svg)
         self.assertEqual(svg.count('fill="#26A69A"/>') + svg.count('fill="#EF5350"/>'), 40)
 
+    def test_png_is_written(self):
+        import tempfile
+        try:
+            import PIL  # noqa: F401
+        except ImportError:
+            self.skipTest("Pillow not installed")
+        bars = hourly(40)
+        result = levels.run({"bars": bars, "sessions": {}})
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "chart.png"
+            render_chart.to_png(render_chart.shapes(bars, result, "t"), str(out))
+            self.assertEqual(out.read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
+
 
 if __name__ == "__main__":
     unittest.main()

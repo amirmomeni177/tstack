@@ -64,11 +64,21 @@ With bars but no chart that renders:
 
 ```
 python scripts/levels.py input.json --output levels.json
-python scripts/render_chart.py input.json levels.json --output chart.svg --title "NQ via xyz:XYZ100 15m, 2026-12-03"
+python scripts/render_chart.py input.json levels.json --output chart.png --title "NQ via xyz:XYZ100 15m, 2026-12-03"
 ```
 
-Show the SVG in the reply where the app displays images or files; otherwise attach it. Caption it like a screenshot.
+Use `.png` (Pillow) wherever possible; `.svg` only where Pillow is missing. Present it as in step 6 and caption it like a screenshot.
 
 ## 6. Put the pictures in the reply
 
-For each picture: the image, a one-line caption (instrument or proxy and why, timeframe, data time), what the trader should notice in it (one or two lines that point at the drawn marks), and the live chart link (`openmarket.xyz/chart/<id>`) so the trader can open it. Where the app shows tool images only inside a collapsed tool call, still post the link and the caption, and say the picture is in the chart step above. Report anything that failed in the evidence gaps, with the rung that finally worked.
+`chart_screenshot` returns the PNG inside the tool result. Some apps show it there, but the reply itself cannot point at it, and in the Claude web and phone apps the image never becomes a file. So every picture must reach the chat as an image **file** you present or attach. Do this for each picture, by where you run:
+
+| Where | How the picture reaches the chat |
+| --- | --- |
+| Claude Code, Cowork (the result names a saved file, such as `.../tool-results/...png`) | Copy that PNG into the outputs folder with a clear name (`nq-15m-levels.png`) and attach or present it. |
+| Claude web or phone app with code execution | Get the same chart's bars (`points`, or `chart_read`), run `levels.py`, then `render_chart.py ... --output nq-15m.png` (needs Pillow, which the sandbox has) into the outputs folder, and present the PNG file. The screenshot stays in the tool call as the live-chart view; the rendered PNG is the picture in the reply. |
+| No code execution | Say that the picture is in the expanded chart step above, and give the live chart link. |
+
+Never tell the trader that a picture cannot be shown before trying the row that fits. Never paste base64 into the reply.
+
+For each picture: the image file, a one-line caption (instrument or proxy and why, timeframe, data time), what the trader should notice in it (one or two lines that point at the drawn marks), and the live chart link (`openmarket.xyz/chart/<id>`) so the trader can open it. Report anything that failed in the evidence gaps, with the rung that finally worked.

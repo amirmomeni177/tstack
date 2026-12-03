@@ -67,6 +67,7 @@ Every briefing shows its points on charts. Follow [the chart pack](../../shared/
 - Shoot at least the playbook's bias timeframe and its session or entry timeframe (by default 1H and 15m). Each picture gets a caption: instrument or stand-in and why, timeframe, data time, and one or two lines on what to notice.
 - Draw only levels the bars or a named source support; [`levels.py`](../../scripts/levels.py) computes them. Solid lines for observed levels, dashed for session references; scenario paths are described in text, not drawn as if confirmed.
 - A stand-in chart is location context: it does not prove a futures sweep, SMT or entry. Label any bias read from it `Proxy-based`.
+- Every picture reaches the chat as an image file, never only inside the tool call: in Claude Code or Cowork copy the screenshot's saved PNG to the outputs; in the web or phone app render the same bars to PNG with [`render_chart.py`](../../scripts/render_chart.py) and present it ([chart pack step 6](../../shared/chart-pack.md#6-put-the-pictures-in-the-reply)).
 
 ### Annotating the trader's own pictures
 

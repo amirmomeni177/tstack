@@ -39,7 +39,7 @@ python scripts/build_skills.py
 | --- | --- |
 | Skills | [skills/](skills/), one folder each. The plugin and the ZIPs are built from the same folders. |
 | Shared rules | [shared/](shared/): journal schema, playbook template, how the active playbook is loaded, evidence and review rules, and the [chart pack](shared/chart-pack.md) (which chart to open, what to draw, how to screenshot). Packed into every ZIP. |
-| Chart scripts | [scripts/levels.py](scripts/levels.py) computes levels, session ranges, FVGs and trade marks from candles and turns them into chart drawings; [scripts/render_chart.py](scripts/render_chart.py) draws them as an SVG when no chart connector renders; [scripts/relstrength.py](scripts/relstrength.py) ranks the trader's correlated markets (leader, laggard) and checks them for SMT. |
+| Chart scripts | [scripts/levels.py](scripts/levels.py) computes levels, session ranges, FVGs and trade marks from candles and turns them into chart drawings; [scripts/render_chart.py](scripts/render_chart.py) draws them as a PNG (or SVG) for the chat when the app cannot show the screenshot or no chart connector renders; [scripts/relstrength.py](scripts/relstrength.py) ranks the trader's correlated markets (leader, laggard) and checks them for SMT. |
 | Example playbooks | [ICT Models B/A v1](playbooks/ict-models-b-a-v1.md) and [LCP v1](playbooks/lcp-v1.md). Used only when a trader picks one. |
 | Your journal and playbooks | Your Notion: Playbooks, Trading Sessions, Trades, Trade Research, Trading Reviews. See [journal schema](shared/journal-schema.md). |
 
