@@ -20,6 +20,10 @@ All three repositories are private, so the machine needs GitHub access to amirmo
 | `/tstack:what-if` | Replays a closed trade on its candles with other stops, targets, breakeven or time rules, in R. [scripts/whatif.py](scripts/whatif.py) does the replay. |
 | `/tstack:review` | Weekly or monthly coaching review: results in R, ranked habits, playbook compliance, what-if totals, and rule candidates that meet the 10-session bar. |
 
+## On the phone or web
+
+The commands above need Claude Code. For the Claude phone, desktop and web apps, upload the `tstack-journal` account skill: it journals from a screenshot and a short note, with no broker connection. See [account-skills](account-skills/README.md).
+
 ## How the pieces fit
 
 | Repository | Role |
