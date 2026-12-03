@@ -15,6 +15,7 @@ A short `Settings` section on the `Trading Journal` page, set by the trader (the
 - Reply language: such as English, فارسی, or "same as I write".
 - Timezone: a named zone such as `Europe/Berlin`.
 - Account currency.
+- Preferred charts (optional): the chart symbol the trader wants to see for each market, as the chart connector names it, such as `NQ: HYPERLIQUID_HIP3 xyz:XYZ100`. The [chart pack](chart-pack.md) tries it first.
 
 Skills reply in the set language; without one, in the language the trader writes in. Risk is not a setting here: it lives in each playbook's Risk section.
 

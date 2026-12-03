@@ -48,9 +48,9 @@ Each step ends at a gate. When a gate fails, write the gap into `gaps` and keep 
 
 3. **Charts (optional).** The playbook's timeframes (by default 1D, 4H, 1H, 15m, 5m and 1m), from the prior day through the exit, as far as available.
    - MT5: `get_chart_history` for the broker symbol. Images from `TradeChartCapture.mq5`; its `open_entry` and `past_entry` images show bars after entry and never grade the pre-entry decision.
-   - A chart connector such as OpenMarket: look at the higher timeframes. It gives no CME prices, so NQ, ES and YM levels come from MT5, the picture, or the trader.
-   - A market-data connector such as Alpaca: QQQ, SPY or DIA only as labeled `proxy` context, never as the futures price.
+   - A chart connector such as OpenMarket: it gives no CME prices or pictures, so NQ, ES and YM prices come from MT5, the picture, or the trader. For pictures use the index CFD chart or a 24-hour index contract from the [chart ladder](../../shared/chart-pack.md#2-pick-the-instrument-the-chart-ladder).
    - Keep any 1m bars as JSON for step 6.
+   - **Show the trade on a chart.** Follow [the chart pack](../../shared/chart-pack.md): on the entry timeframe draw the position (entry, original stop, first target as a `LongPosition` or `ShortPosition`), the exit, and the levels the playbook's rules for this setup refer to; on the bias timeframe draw the context levels. Run [`levels.py`](../../scripts/levels.py) with the `trade` block to get the drawings. Pick the interval so the entry sits inside the newest ~200 bars. On a stand-in chart, shift the trade onto it: `basis` = the stand-in's price at the entry time minus the trader's entry price, passed in the `trade` block; the caption names the basis and the labels keep the trader's own prices. Never draw a stop or target the packet marks UNKNOWN.
    *Gate:* the playbook's bias timeframe and one of its entry timeframes, as they looked before entry. Without the bias timeframe, bias is UNKNOWN and the grade waits.
 
 4. **Research.** Follow [record rules: research](../../shared/record-rules.md#research): calendar and news for the date, the pre-session briefing if one was saved (see the `brief` skill), and cross-market checks. Grade the decision only with what was known before entry.
@@ -69,7 +69,7 @@ Each step ends at a gate. When a gate fails, write the gap into `gaps` and keep 
 
 9. **Images.** Attach the trader's pictures by role (before, entry, after). If the connector cannot upload them, say so plainly and ask the trader to drop them on the record in the Notion app. Set `Images Expected`; set `Images Attached` only to the count you verified by reopening the record.
 
-10. **Receipt.** At most eight lines: records changed with links, playbook and version, setup grade, rules broken, decision/outcome class, Actual R or why it is UNKNOWN, the most useful coaching point and one exercise, the what-if headline, images expected and attached, and the AI Research Check (PASS, PARTIAL or BLOCKED per item).
+10. **Receipt.** The trade picture from step 3 with its caption first, then at most eight lines: records changed with links, playbook and version, setup grade, rules broken, decision/outcome class, Actual R or why it is UNKNOWN, the most useful coaching point and one exercise, the what-if headline, images expected and attached, and the AI Research Check (PASS, PARTIAL or BLOCKED per item).
 
 ## Tired mode
 

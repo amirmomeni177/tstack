@@ -50,6 +50,8 @@ Supersedes: <previous version, or none>
 
 ## 9. Pre-session routine
 - Levels to mark: <such as previous day high and low, overnight range>
+- Sessions to box, with times and timezone: <such as Asia 20:00-00:00 and London 02:00-05:00 New York time>
+- Charts to show: <timeframes, such as 4H for context and 15m for the session>
 - What the briefing should cover: <news, correlated markets>
 
 ## 10. Changing this playbook
