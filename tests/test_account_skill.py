@@ -1,28 +1,43 @@
 import importlib.util
+import re
 import tempfile
 import unittest
 import zipfile
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parent.parent
-spec = importlib.util.spec_from_file_location("build", ROOT / "account-skills" / "build.py")
-build = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(build)
+spec = importlib.util.spec_from_file_location("build_skills", ROOT / "scripts" / "build_skills.py")
+build_skills = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(build_skills)
+LINK = re.compile(r"\]\(([^)\s#]+)(?:#[^)]*)?\)")
 
 
-class AccountSkillBuild(unittest.TestCase):
-    def test_zip_has_skill_folder_at_root_with_shared_files(self):
+class AccountSkillZips(unittest.TestCase):
+    def test_every_skill_packs_with_working_links(self):
+        self.assertEqual(build_skills.names(), ["brief", "review", "setup", "trade", "what-if"])
         with tempfile.TemporaryDirectory() as tmp:
-            archive = build.build(Path(tmp))
-            names = set(zipfile.ZipFile(archive).namelist())
-        for expected in (
-            "tstack-journal/SKILL.md",
-            "tstack-journal/references/journal-schema.md",
-            "tstack-journal/playbooks/ict-models-b-a-v1.md",
-            "tstack-journal/scripts/whatif.py",
-        ):
-            self.assertIn(expected, names)
-        self.assertTrue(all(n.startswith("tstack-journal/") for n in names))
+            for skill in build_skills.names():
+                with self.subTest(skill=skill):
+                    with zipfile.ZipFile(build_skills.build(skill, Path(tmp))) as zf:
+                        contents = {n: zf.read(n) for n in zf.namelist()}
+                    files = set(contents)
+                    folder = f"tstack-{skill}"
+                    self.assertTrue(all(n.startswith(folder + "/") for n in files))
+                    self.assertIn(f"{folder}/scripts/whatif.py", files)
+                    skill_md = contents[f"{folder}/SKILL.md"].decode()
+                    self.assertIn(f"name: {folder}\n", skill_md)
+                    for name in (n for n in files if n.endswith(".md")):
+                        base = PurePosixPath(name).parent
+                        for target in LINK.findall(contents[name].decode()):
+                            if re.match(r"[a-z]+:", target):
+                                continue
+                            parts = []
+                            for part in (base / target).parts:
+                                if part == "..":
+                                    parts.pop()
+                                elif part != ".":
+                                    parts.append(part)
+                            self.assertIn("/".join(parts), files, f"{name} -> {target}")
 
 
 if __name__ == "__main__":

@@ -1,68 +1,76 @@
 ---
 name: trade
-description: Journal one trade end to end from a screenshot or a position ID. Pulls the fills from MT5 or cTrader, candles from 1m to 1D, runs the research pass, grades it against the trader's playbook, saves it to the journal and returns a receipt. Use for /tstack:trade or "journal this trade".
+description: Journal one trade end to end from a setup screenshot and a short note, or from a broker position ID. Reads the picture, pulls fills and candles when a broker or chart connection exists, researches the day, coaches it against the trader's playbook, saves it to the journal and returns a receipt. Works on the computer and in the Claude phone and web apps; a broker connection is optional. Use for /tstack:trade, "journal this trade", or a trade screenshot sent to journal.
 argument-hint: "[screenshot, position ID, or notes] [playbook]"
 ---
 
 # Trade
 
-Turn one trade into a verified journal record. This skill is the pipeline. The rules for what a good record is live in the `trading-journaling` skill (from the trading-journaling plugin, installed beside tstack), so read it and its references first and follow them where this page is silent.
+Turn one trade into a verified journal record. The shortest input is enough: a picture of the setup and a sentence or two. Every connection is optional and only upgrades the evidence.
 
-Labels: **CONFIRMED** comes from a fill, a chart you read, or the trader. **UNKNOWN** has no evidence yet. Never fill an UNKNOWN with a guess, a default, or a price you did not read.
+Labels: **CONFIRMED** comes from a broker fill, a chart you read, or the trader. **UNKNOWN** has no evidence yet. Never fill an UNKNOWN with a guess, a default, or a price you did not read. Rules for evidence, research and review are in [record rules](../../shared/record-rules.md); the journal structure is in [journal schema](../../shared/journal-schema.md). If the `trading-journaling` skill is also installed, follow it where it is stricter.
+
+Reply in the trader's language and keep the reply short. Detail goes into the journal.
 
 ## The trade packet
 
-Build one packet as you go, and keep it in the conversation until the save step. Every later step reads it.
+Build one packet as you go and keep it until the save step.
 
 | Field | Source | Notes |
 | --- | --- | --- |
-| `instrument` | fill, else screenshot | Exact broker symbol, such as `NAS100.cash` or `NQZ6`. A futures contract, a broker CFD and an ETF are different instruments. |
-| `account_alias` | trader | Never the account number. |
-| `side`, `entry_time`, `entry_price`, `exit_time`, `exit_price`, `volume` | fill | Times in UTC with the source clock noted. MT5 uses the broker server clock. |
-| `position_id`, `deal_tickets` | fill | The stable key for matching and deduplication. |
-| `stop`, `targets`, `partials`, `stop_moves` | orders, else trader | The original stop decides 1R. Without it Actual R is UNKNOWN. |
-| `fees`, `broker_pnl` | fill | Gross and net kept apart. |
-| `charts` | step 3 | One row per timeframe: provider, symbol, bars or image, `original` or `reconstruction`. |
-| `research` | step 4 | Sources with publish time and Known before entry, Published after entry, or Later interpretation. |
-| `playbook` | trader | Name and version, such as `ict-models-b-a v1`. |
+| `instrument` | fill, else screenshot | Exact symbol, such as `NAS100.cash` or `NQZ6`. A futures contract, a broker CFD and an ETF are different instruments. |
+| `account_alias` | trader | Only if they use several accounts. Never the account number. |
+| `side`, `entry_time`, `entry_price`, `exit_time`, `exit_price`, `volume` | fill, else screenshot or trader | Times with their timezone. MT5 uses the broker server clock. |
+| `position_id`, `deal_tickets` | fill | The lookup key when available. |
+| `stop`, `targets`, `partials`, `stop_moves` | orders, else screenshot or trader | The original stop decides 1R. Without it Actual R is UNKNOWN. |
+| `fees`, `pnl` | fill | Gross and net kept apart. |
+| `price_source` | every price | `broker`, `screenshot` or `trader`. |
+| `charts` | step 3 | Per timeframe: provider, symbol, bars or image, `original` or `reconstruction`. |
+| `research` | step 4 | Sources labeled *Known before entry*, *Published after entry* or *Later interpretation*. |
+| `playbook` | journal | The active playbook page, its name and version (see step 5). |
+| `rule_checks` | step 5 | Each rule ID as pass, fail, unknown or not applicable, with evidence. |
 | `thesis`, `mindset` | trader | Their words, quoted. Never inferred from a chart. |
 | `gaps` | every step | What is missing and which step needs it. |
 
 ## Steps
 
-Each step ends at a gate. When a gate fails, record the gap in `gaps` and keep going with what you have, unless the step says stop.
+Each step ends at a gate. When a gate fails, write the gap into `gaps` and keep going with what you have.
 
-1. **Read the input.** For a screenshot, read the symbol, side, prices, times, P/L, timeframe and any drawn levels. Mark every value read from an image as `screenshot`, because it is a lower grade than a fill. Ask the trader only for what no source can give: account alias, playbook, thesis, and the original stop when no order shows it.
+1. **Read the input.** From a picture read the symbol, side, entry, stop, targets, exit, P/L, timeframe, times and drawn levels, each with `price_source = screenshot`. Read the note as the thesis. If the picture already shows the result, say the review is retrospective. Then ask **once**, in one short message, only for what nothing else can give: usually the original stop, the exit if the trade closed, the date and session, and which playbook if more than one could apply. Accept "don't know".
    *Gate:* instrument, side and an approximate entry time are known.
 
-2. **Pull the fills.** Use the read-only tools only.
-   - MT5 (`tpp-mt5-readonly`): `get_trading_history_positions` to find the position near the entry time, then `get_trading_history_orders` for the stop, targets and stop moves. `get_trading_open_positions` if the trade is still open.
-   - cTrader: no tstack connection exists yet. Use the trader's export or statement and mark the fill source `ctrader-export`. If there is none, the fill stays at `screenshot` grade and the gap is named.
-   - Match by position ID. When several positions fit, show them and ask which one. Never pick by closeness alone.
-   *Gate:* fills are CONFIRMED from a broker, or the packet says why not.
+2. **Fills (optional).** Use only read tools; never place, change or cancel an order, even when a connector offers it.
+   - MT5 bridge (`tpp-mt5-readonly`, computer only): `get_trading_history_positions` near the entry time, then `get_trading_history_orders` for the stop, targets and stop moves; `get_trading_open_positions` for an open trade.
+   - cTrader: no connection yet. Use the trader's exported statement if they send one, as `ctrader-export`.
+   - Match by position ID. When several positions fit, show them and ask. Never pick by closeness alone.
+   - No broker connection: keep the screenshot values. This is a normal path, not a failure.
+   *Gate:* prices are `broker`, or the packet says they come from the screenshot or the trader.
 
-3. **Pull the charts.** Timeframes 1D, 4H, 1H, 15m, 5m and 1m, covering at least the prior trading day through the exit.
-   - MT5 broker symbol: `get_chart_history` from `tpp-mt5-readonly` for bars. For images, the trader runs `TradeChartCapture.mq5` (see trading-integrations) and you read the PNGs and manifest. Its `open_entry` and `past_entry` images are reconstructions that show bars after the entry, so they never grade the pre-entry decision.
-   - US ETF proxy: `get_stock_bars` from `tpp-alpaca-data` for QQQ, SPY or DIA when the trader trades NQ, ES or YM. Label it `proxy` and never quote its prices as the futures price.
-   - OpenMarket (`tpp-openmarket`): chart inspection and screenshots of a chart the trader picks. It gives no CME prices, so it cannot source NQ, ES or YM levels.
-   - Keep the 1m bars as JSON for step 6.
-   *Gate:* the Daily chart and at least one trigger timeframe (1H or 15m) are available before the entry. Without the Daily, bias is UNKNOWN and the setup grade waits.
+3. **Charts (optional).** The playbook's timeframes (by default 1D, 4H, 1H, 15m, 5m and 1m), from the prior day through the exit, as far as available.
+   - MT5: `get_chart_history` for the broker symbol. Images from `TradeChartCapture.mq5`; its `open_entry` and `past_entry` images show bars after entry and never grade the pre-entry decision.
+   - A chart connector such as OpenMarket: look at the higher timeframes. It gives no CME prices, so NQ, ES and YM levels come from MT5, the picture, or the trader.
+   - A market-data connector such as Alpaca: QQQ, SPY or DIA only as labeled `proxy` context, never as the futures price.
+   - Keep any 1m bars as JSON for step 6.
+   *Gate:* the playbook's bias timeframe and one of its entry timeframes, as they looked before entry. Without the bias timeframe, bias is UNKNOWN and the grade waits.
 
-4. **Research.** Follow the research contract in the `trading-journaling` skill's `references/ai-research-layer.md`: the calendar and news for the trade date, the pre-session briefing if one exists, and cross-market checks for the instrument. `get_news` from `tpp-alpaca-data` covers headlines. Use web search for dated official calendars and reporting. Grade the decision only with what was known before entry.
+4. **Research.** Follow [record rules: research](../../shared/record-rules.md#research): calendar and news for the date, the pre-session briefing if one was saved (see the `brief` skill), and cross-market checks. Grade the decision only with what was known before entry.
 
-5. **Review against the playbook.** Default to [ict-models-b-a v1](../../playbooks/ict-models-b-a-v1.md) when the trader names no other.
-   - Read the HTF narrative yourself before you read the trader's thesis, then compare as Agree, Disagree or Mixed with one reason.
-   - Grade the setup (A+, A, B, C, Skip), then review execution and management separately.
-   - Classify decision and outcome: good/good, good/bad, bad/good or bad/bad.
-   - Order the review: what went right, what went wrong, likely cognitive bias labeled as inference.
-   - A rule the playbook marks UNKNOWN stays an open question. Do not invent thresholds or risk percentages.
+5. **Review against the trader's playbook.** Load it as in [load the active playbook](../../shared/playbook-loading.md); there is no built-in default method. Follow [record rules: review](../../shared/record-rules.md#review):
+   - Read the context yourself in the playbook's order (its timeframes and bias rules) before the trader's thesis, then compare as Agree, Disagree or Mixed with one reason.
+   - Check each relevant rule by ID with its evidence, then grade with the playbook's own grading section. Review execution and management separately.
+   - Classify decision and outcome: Good/Good, Good/Bad, Bad/Good or Bad/Bad, only where both are supported.
+   - A rule the playbook marks UNKNOWN stays open. Never invent thresholds or risk percentages.
 
-6. **What-if.** Run the [what-if skill](../what-if/SKILL.md) on the 1m bars with the default scenarios, plus any the trader asked for. Put its table in the review as outcome analysis, never as proof the decision was right or wrong.
+6. **What-if.** Follow the `what-if` skill. With 1m bars of the traded instrument, run the exact replay; from a screenshot alone, give the labeled estimate. It is outcome analysis, never proof the decision was right or wrong.
 
-7. **Save.** For the Trading Harness, follow the Notion binding in the `trading-journaling` skill's `references/trading-harness-notion.md`: search by position ID before creating, write the Session, Trade and AI Research Layer records, attach images by role, then reopen each record and count the attached files. If the journal is out of reach, write the same content as a labeled draft and name the blocker. Do not retry a write whose result is unclear until a search by position ID shows it did not land.
+7. **R.** With entry, original stop and exit: `R = (exit − entry) / (entry − stop)` for a long, sign flipped for a short. Otherwise Actual R is UNKNOWN with the missing field named.
 
-8. **Receipt.** Reply in the trader's language with: the records changed and their links, setup grade, decision and outcome class, Actual R or why it is UNKNOWN, the what-if headline, image counts expected and verified, the AI Research Check (PASS, PARTIAL or BLOCKED per item), and the one next action.
+8. **Save.** Follow [journal schema: save](../../shared/journal-schema.md#save). If no journal is found, offer setup; if the journal cannot be reached, return the record as a labeled draft and name the blocker. Do not retry a write whose result is unclear until a search shows it did not land.
+
+9. **Images.** Attach the trader's pictures by role (before, entry, after). If the connector cannot upload them, say so plainly and ask the trader to drop them on the record in the Notion app. Set `Images Expected`; set `Images Attached` only to the count you verified by reopening the record.
+
+10. **Receipt.** At most eight lines: records changed with links, playbook and version, setup grade, rules broken, decision/outcome class, Actual R or why it is UNKNOWN, the most useful coaching point and one exercise, the what-if headline, images expected and attached, and the AI Research Check (PASS, PARTIAL or BLOCKED per item).
 
 ## Tired mode
 
-When the trader says they are tired or overloaded, skip to a five-bullet answer: Clear Long, Clear Short, Mixed or No Trade, with no new rules. Offer to finish the full record later.
+When the trader says they are tired or overloaded: at most five bullets with Clear Long, Clear Short, Mixed or No Trade, no new rules. Offer to finish the record later.

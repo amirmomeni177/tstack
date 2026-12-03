@@ -1,10 +1,16 @@
 {
   "name": "tstack",
-  "version": "0.1.0",
-  "description": "Trade stack. Journal a trade from a screenshot, pull fills and candles through read-only MCPs, research it, save it to the journal, and coach with weekly and monthly reviews and what-if replays.",
+  "version": "0.2.0",
+  "description": "Trade stack. Write your own strategy as a playbook in your Notion, get a daily briefing, journal a trade from a screenshot or broker fills, and coach with weekly and monthly reviews and what-if replays. The same skills run in Claude Code and, as account skills, in the Claude phone and web apps.",
   "author": {
     "name": "TheProfitProphets"
   },
   "repository": "https://github.com/amirmomeni177/tstack",
-  "keywords": ["trading", "journal", "coaching", "ict", "what-if"]
+  "keywords": [
+    "trading",
+    "journal",
+    "coaching",
+    "ict",
+    "what-if"
+  ]
 }

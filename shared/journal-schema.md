@@ -1,16 +1,30 @@
 # Journal schema
 
-The journal holds four things: sessions, trades, one research note per trade, and period reviews. Notion is the default. A trader without Notion gets the same structure as Markdown (see the end).
+The journal holds five things: the trader's playbooks, sessions, trades, one research note per trade, and period reviews. Notion is the default. A trader without Notion gets the same structure as Markdown (see the end).
 
 ## Find the journal
 
-1. Search the trader's Notion for databases named `Trading Sessions`, `Trades`, `Trade Research` and `Trading Reviews`, or their own names if they told you.
+1. Search the trader's Notion for databases named `Playbooks`, `Trading Sessions`, `Trades`, `Trade Research` and `Trading Reviews`, or close names such as `Trades (Execution Journal)`, `AI Research Layer` or `Weekly Reviews`, or the names the trader gave you.
 2. Fetch each one's live schema. Use the property names you find, even when they differ from the table below. Map each field below to the closest existing property. Put anything with no matching property in the page body under a heading of the same name.
-3. If none exists, offer setup. Ask once: "Shall I create the four journal databases in your Notion?" Create them only after a yes.
+3. If none exists, offer the `setup` skill, which creates them after the trader says yes.
 
 ## Setup
 
-Create a parent page `Trading Journal`, then the four databases under it with these properties. Select options are the starting set; the trader can add more.
+Create a parent page `Trading Journal`, then the five databases under it with these properties. Select options are the starting set; the trader can add more.
+
+### Playbooks
+
+One page per playbook version. The page body follows the [playbook template](playbook-template.md).
+
+| Property | Type | Options or note |
+| --- | --- | --- |
+| Name | title | such as `LCP v2` |
+| Playbook | text | name without version, such as `LCP` |
+| Version | number | |
+| Status | select | Draft, Active, Retired |
+| Instruments | multi-select | |
+| Effective From | date | |
+| Supersedes | relation | Playbooks |
 
 ### Trading Sessions
 
@@ -22,6 +36,7 @@ Create a parent page `Trading Journal`, then the four databases under it with th
 | Timezone | text | |
 | Daily Bias | select | Bullish, Bearish, Neutral, Conflicting |
 | Game Plan | text | |
+| Briefing | text | the pre-session briefing with its timestamp, saved only when the trader asks |
 | News Risk | select | None, Medium, High, Unknown |
 | Trades | number | |
 | Total R | number | |
@@ -47,9 +62,12 @@ Create a parent page `Trading Journal`, then the four databases under it with th
 | P&L | number | in account currency |
 | Actual R | number | |
 | Price Source | select | screenshot, broker, trader |
-| Playbook | text | name and version, such as `ict-models-b-a v1` |
-| Model | select | B continuation, A reversal, Other, None |
-| Setup Grade | select | A+, A, B, C, Skip |
+| Playbook | relation | Playbooks, the page in force at the trade |
+| Playbook Version | number | stored so a later version never regrades it |
+| Setup | text | the setup name from the playbook |
+| Rule Checks | text | by rule ID, such as `E1 pass, E2 fail, S1 unknown` |
+| Rules Broken | multi-select | rule IDs that failed, such as `E2` |
+| Setup Grade | select | the playbook's own grades, such as A+, A, B, C, Skip |
 | HTF Agreement | select | Agree, Disagree, Mixed |
 | Decision / Outcome | select | Good/Good, Good/Bad, Bad/Good, Bad/Bad |
 | Mistakes | multi-select | starts empty; add stable labels as they appear |
@@ -89,6 +107,7 @@ The source list goes in the page body, one line per source: link, publisher, tim
 | Best Habit | text | |
 | Worst Habit | text | |
 | Rule Candidates | text | mistake and its session count |
+| Rule Adherence | text | per rule ID: checked, passed, broken, R when broken |
 | Next Focus | text | |
 
 ## Save
