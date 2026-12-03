@@ -1,0 +1,10 @@
+{
+  "name": "tstack",
+  "version": "0.1.0",
+  "description": "Trade stack. Journal a trade from a screenshot, pull fills and candles through read-only MCPs, research it, save it to the journal, and coach with weekly and monthly reviews and what-if replays.",
+  "author": {
+    "name": "TheProfitProphets"
+  },
+  "repository": "https://github.com/TheProfitProphets/tstack",
+  "keywords": ["trading", "journal", "coaching", "ict", "what-if"]
+}

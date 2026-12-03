@@ -1,0 +1,26 @@
+{
+  "name": "tstack",
+  "owner": {
+    "name": "TheProfitProphets"
+  },
+  "description": "tstack trading plugins for TheProfitProphets.",
+  "plugins": [
+    {
+      "name": "tstack",
+      "source": "./",
+      "description": "Trade journaling pipeline, what-if replays and coaching reviews."
+    },
+    {
+      "name": "trading-journaling",
+      "source": {
+        "source": "github",
+        "repo": "TheProfitProphets/journaling"
+      },
+      "strict": false,
+      "skills": [
+        "./skills/trading-journaling"
+      ],
+      "description": "The portable journaling rules that tstack follows."
+    }
+  ]
+}
