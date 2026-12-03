@@ -10,7 +10,7 @@ Trade stack: a Claude Code plugin that journals a trade from a screenshot, pulls
 /plugin install trading-journaling@tstack
 ```
 
-All three repositories are private, so the machine needs GitHub access to amirmomeni177/tstack and TheProfitProphets (for example `gh auth login`).
+tstack is public. The `trading-journaling` plugin comes from the private TheProfitProphets/journaling repository, so only machines with access to it (for example after `gh auth login` and `gh auth setup-git`) can install it. Without it, `/tstack:what-if` works on its own, while `/tstack:trade` and `/tstack:review` lose the journaling rules they follow.
 
 ## Commands
 

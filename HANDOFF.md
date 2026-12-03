@@ -10,8 +10,8 @@ For the next AI (Claude Code, Codex or Hermes) picking up tstack. Labels follow 
 
 | Item | Where | State |
 | --- | --- | --- |
-| tstack v0.1.0 repo | https://github.com/amirmomeni177/tstack (private), cloned on the PC at `TradingHarness\tstack\tstack-repo` | [CONFIRMED] Pushed 2026-12-03. 18 tests pass. `claude plugin validate` passes with warnings for no icon and no LICENSE. |
-| GitHub home for tstack | `amirmomeni177/tstack` (private) | [CONFIRMED] Created 2026-12-03 in the owner's personal account, because the Claude cloud session cannot create repos. Can be transferred to TheProfitProphets later. Local clone on the PC: `TradingHarness\tstack\tstack-repo`. |
+| tstack v0.1.0 repo | https://github.com/amirmomeni177/tstack | [CONFIRMED] Pushed 2026-12-03. 18 tests pass. `claude plugin validate` passes with warnings for no icon and no LICENSE. |
+| GitHub home for tstack | `amirmomeni177/tstack` (public) | [CONFIRMED] Created 2026-12-03 in the owner's personal account and made public the same day. Can be transferred to TheProfitProphets later. |
 | `TheProfitProphets/journaling` | GitHub `main` at `80c9161` | [CONFIRMED] Unchanged by tstack work. Keeps the `trading-journaling` skill that tstack follows. This handoff is also on branch `claude/project-thread-tcfug6` as `HANDOFF-tstack.md`. |
 | `TheProfitProphets/trading-integrations` | GitHub `main` at `1dfcd32` | [CONFIRMED] Unchanged. Provides the read-only MT5, Alpaca and OpenMarket MCP connections tstack calls. |
 | ICT Models B/A playbook v1 | `tstack/playbooks/ict-models-b-a-v1.md` | [CONFIRMED] Transcribed from `03_TRADING_LOGIC.md`. No rules added. Every UNKNOWN there stays UNKNOWN. |
@@ -53,7 +53,7 @@ tstack/
 
 | Decision | Alternative rejected | Reason |
 | --- | --- | --- |
-| [CONFIRMED] tstack in its own private repo | Plugin inside journaling | Owner's choice on 2026-12-03. |
+| [CONFIRMED] tstack in its own repo, public | Plugin inside journaling, or a private repo | Owner's choices on 2026-12-03. |
 | [CONFIRMED] What-if done by a script | Model estimating from charts | Same input gives the same answer, and it can be tested. |
 | [CONFIRMED] Reuse `trading-journaling` through the marketplace | Copy it into tstack | One source of truth for journaling rules. |
 | [CONFIRMED] Nothing pushed without owner review | Push branches directly | Owner preference. |
@@ -63,13 +63,13 @@ tstack/
 - [CONFIRMED] No cTrader connection. A local uncommitted cTrader MCP change exists in the PC clone of trading-integrations (see `tstack-inventory-and-plan.md` in the Claude project). Not reviewed.
 - [CONFIRMED] OpenMarket gives no CME prices. Alpaca gives US ETFs only. NQ/ES/YM levels must come from MT5 or the trader.
 - [CONFIRMED] The Notion connector failed from the Claude cloud session (proxy 403). The save step has not been tested against the live journal.
-- [CONFIRMED] Codex already built a separate plugin `trade-journal-coach` 0.1.1 at `C:\Users\User\plugins\trade-journal-coach` (skills `after-trade`, `trade-decision-coach`, `trade-research-layer`, `journal-period-review` with `scripts/rollup.py`). It is not in git. tstack v0.1.0 does not merge it yet. Its `learning-loop.md`, `notion-map.md` and `rollup.py` are candidates to fold in.
+- [CONFIRMED] Codex already built a separate plugin `trade-journal-coach` 0.1.1 on the owner's PC (skills `after-trade`, `trade-decision-coach`, `trade-research-layer`, `journal-period-review` with `scripts/rollup.py`). It is not in git. tstack v0.1.0 does not merge it yet. Its `learning-loop.md`, `notion-map.md` and `rollup.py` are candidates to fold in.
 - [UNKNOWN] Risk % per grade, stop/target formulas and machine-testable thresholds. The playbook keeps them UNKNOWN. Do not invent them.
 - [UNKNOWN] Whether `/tstack:trade` works end to end on a real trade. It has not been run on one.
 
 ## Next steps
 
-1. Done 2026-12-03: `amirmomeni177/tstack` exists and `main` holds this code. Work from `TradingHarness\tstack\tstack-repo` on the PC, or clone it from GitHub.
+1. Done 2026-12-03: `amirmomeni177/tstack` exists and `main` holds this code. Clone it from GitHub.
 2. Install in Claude Code: `/plugin marketplace add amirmomeni177/tstack`, then `/plugin install tstack@tstack` and `/plugin install trading-journaling@tstack`.
 3. Add the trading-integrations MCP servers to the project's `.mcp.json` (its `clients/claude.mcp.json.example`).
 4. Run `/tstack:trade` on one real closed MT5 trade and record what broke.
