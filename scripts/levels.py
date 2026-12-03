@@ -63,6 +63,11 @@ def parse_time(value) -> datetime:
 
 
 def parse_bars(raw) -> list[Bar]:
+    # A whole OpenMarket `points` response, or one of its series, is accepted as is.
+    if isinstance(raw, dict):
+        raw = raw.get("data", raw)
+        raw = raw["series"][0] if isinstance(raw.get("series"), list) else raw
+        raw = raw.get("rows", raw.get("points", raw.get("bars", raw.get("candles", []))))
     bars = []
     for row in raw:
         if isinstance(row, (list, tuple)):

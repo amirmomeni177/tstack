@@ -13,6 +13,7 @@ Supersedes: <previous version, or none>
 
 ## 1. Markets and timeframes
 - Instruments: <such as NQ, ES; EURUSD; AAPL>
+- Related markets: <the correlated markets to compare for leader/laggard and SMT, such as NQ: ES, YM; XAUUSD: XAGUSD, XPTUSD, inverse DXY>
 - Timeframes and their roles: <such as Daily = bias, 15m = entry>
 - Sessions traded: <such as NY AM 09:30–11:30 New York>
 
