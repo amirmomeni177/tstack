@@ -17,7 +17,7 @@ Reply in the trader's language as set in [trader settings](../../shared/journal-
 3. If none exist, ask once: "Shall I create the tstack journal in your Notion?" On yes, create the parent page and the five databases from [the schema](../../shared/journal-schema.md#setup), with their relations. Reopen each and confirm the properties.
 4. Without Notion, explain the Markdown journal at the end of the schema and give the trader a starter file.
 
-5. **Trader settings.** Ask once for the reply language, timezone and account currency, and save them as in [trader settings](../../shared/journal-schema.md#trader-settings). Accept "same as I write" for the language.
+5. **Trader settings.** Ask once for the reply language, timezone and account currency, and which chart they want to see for each market they trade (optional; a broker CFD name or "you pick"), and which correlated markets to compare for leader/laggard and SMT (optional; suggest the defaults in [relative strength](../../shared/relative-strength.md#1-pick-the-group) for their instrument), and save them as in [trader settings](../../shared/journal-schema.md#trader-settings). Accept "same as I write" for the language.
 
 ## 2. Playbook
 

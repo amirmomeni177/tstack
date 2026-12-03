@@ -60,15 +60,23 @@ Immediately after YOUR SESSION AT A GLANCE and before THE BIG PICTURE, show a co
 
 Keep the card to at most six short lines. Favor a single best path and one failure condition, not equally weighted alternatives. Mark the same levels and conditional route on the user's annotated picture. Keep Daily bias, current intraday behavior, forecast confidence and execution permission distinct. The card does not authorize orders or account changes.
 
-## Annotated trader charts — mandatory
+## Chart pack — mandatory
 
-Whenever the user provides chart pictures, return annotated copies of those same pictures with the briefing, in both Full and Compact modes. Show the relevant levels and setup scenarios directly on the supplied chart; a text-only levels table or a separately recreated chart does not satisfy this requirement.
+Every briefing shows its points on charts. Follow [the chart pack](../../shared/chart-pack.md): read what the playbook wants marked, open the charts with the chart connector (OpenMarket) on the playbook's timeframes, draw the levels, zones, session ranges and the day's key releases, take screenshots and put them in the reply next to the section they support. Do not give up on the first refusal: CME futures do not render on OpenMarket, so use the 24-hour index contract for the same market from the chart ladder and say which one and why. Only when every rung fails, give the levels as text and name each failure in Data Gaps.
+
+- Shoot at least the playbook's bias timeframe and its session or entry timeframe (by default 1H and 15m). Each picture gets a caption: instrument or stand-in and why, timeframe, data time, and one or two lines on what to notice.
+- Draw only levels the bars or a named source support; [`levels.py`](../../scripts/levels.py) computes them. Solid lines for observed levels, dashed for session references; scenario paths are described in text, not drawn as if confirmed.
+- A stand-in chart is location context: it does not prove a futures sweep, SMT or entry. Label any bias read from it `Proxy-based`.
+- Every picture reaches the chat as an image file, never only inside the tool call: in Claude Code or Cowork copy the screenshot's saved PNG to the outputs; in the web or phone app render the same bars to PNG with [`render_chart.py`](../../scripts/render_chart.py) and present it ([chart pack step 6](../../shared/chart-pack.md#6-put-the-pictures-in-the-reply)).
+
+### Annotating the trader's own pictures
+
+When the trader sends chart pictures, also return annotated copies of those same pictures in both Full and Compact modes, alongside the chart pack.
 
 - Mark evidence-backed liquidity levels, HTF swings, visible FVG/IFVG/Order Block zones, and setup invalidation/targets when their locations are actually established. Label exact prices only when readable or otherwise verified for the same instrument. Never invent missing PDH/PDL, overnight levels, zones, stops or targets.
-- Check and display Model B first, then Model A where relevant. Distinguish confirmed chart evidence from conditional paths: solid marks for observed levels, dashed arrows/zones for hypothetical scenarios. Label incomplete setups `Conditional — No trade yet`; when neither model qualifies, label the picture `No qualified setup — No Trade` and show only supported reference levels and the missing confirmation.
-- Preserve the original candles, axes, symbols, timeframes, timestamps and existing annotations. Keep overlays readable and inside the correct panel; never transfer levels between CFDs, cash indices and futures without a verified mapping. Use a compact legend: green bullish scenario, red bearish scenario, yellow caution, blue reference level.
-- Use an available image-editing tool on the original attachment, then visually verify the result against the original and the final briefing. Reject or correct any changed candles, fabricated levels, misplaced zones or labels that imply unearned entry permission. Include the annotated image inline with the HTF map/setup scenarios; annotations must agree with the grade, risk and No Trade verdict.
-- If image editing or delivery is unavailable, state that limitation explicitly and provide the supported levels/scenarios in text as a fallback; do not claim that an annotated image was produced.
+- Check and display the playbook's setups in its own order. Distinguish confirmed chart evidence from conditional paths: solid marks for observed levels, dashed arrows/zones for hypothetical scenarios. Label incomplete setups `Conditional — No trade yet`; when no setup qualifies, label the picture `No qualified setup — No Trade` and show only supported reference levels and the missing confirmation.
+- Preserve the original candles, axes, symbols, timeframes, timestamps and existing annotations. Never transfer levels between CFDs, cash indices and futures without a verified mapping. Use a compact legend: green bullish scenario, red bearish scenario, yellow caution, blue reference level.
+- If image editing is unavailable, say so and rely on the chart pack pictures; do not claim that an annotated image was produced.
 
 ## Responsibilities
 
@@ -355,14 +363,13 @@ Keep this order:
 - Identify nearest upside/downside liquidity, primary draw, invalidation liquidity, and the mid-range no-trade zone.
 - If the draw or range is unclear, use `WAIT` or `No Trade`.
 
-### 6. Instrument selection and relative strength
+### 6. Relative strength: leader, laggard and SMT — mandatory
 
-Compare NQ, ES, and YM when evidence is available:
+Follow [relative strength](../../shared/relative-strength.md) every briefing, for whatever the trader trades:
 
-- In a bullish environment, prefer the stronger/cleaner index after a valid pullback.
-- In a bearish environment, prefer the weaker/cleaner index after a failed rally.
-- Do not short the strongest index without a complete bearish reversal.
-- Do not long the weakest index without a complete bullish reversal.
+- The comparison group comes from the playbook's "Related markets", then the trader's settings, then the defaults for their instrument (indices: NQ/ES/YM; gold: silver, platinum, inverse DXY; EURUSD: GBPUSD, inverse DXY; BTC: ETH, SOL; and so on). Never a fixed list.
+- Pull the same interval for every market through the chart connector's own tools, run [`scripts/relstrength.py`](../../scripts/relstrength.py), and report the leader, the laggard, the spread and every SMT row. A thin market is left out and named.
+- In a bullish environment, prefer the stronger/cleaner market after a valid pullback; in a bearish one, the weaker/cleaner market after a failed rally. Do not short the strongest without a complete bearish reversal, or long the weakest without a complete bullish reversal.
 - SMT confirms a thesis; it does not create one.
 
 Location-Strength Matrix:
@@ -460,8 +467,8 @@ Use the following sections in order. Mark unsupported items with the evidence la
 2. **📰 THE BIG PICTURE:** one combined Market State + overnight/today's causal dispatch. Explain material growth, inflation, policy, rates/curve, USD, volatility, oil, liquidity and leadership drivers through connected plain-language reporting. Follow Briefing Presentation: today's tension → useful sourced historical mechanism and differences (only when relevant) → today's system/counter-case → independent conditional outlook → observable signposts and trading implication. Distinguish Asia, Europe, U.S. premarket and cash session, fact from interpretation, and older observations from current data. Keep it compact but explained; do not repeat a separate Market State Card. Place secondary readings/gaps in the dashboard/ledger.
 3. **Catalysts and event calendar:** today's actual versus forecast/previous when verified, next 24 hours, and the most relevant events in the next five days. Score material catalysts with the 14-point rubric; state the exact source and event time.
 4. **Cross-asset dashboard:** QQQ/SPY/DIA and hypothesis-driven leadership checks from Alpaca when available; direct VIX, yields, DXY, oil, gold, BTC/ETH, and major Asia/Europe context when verified. State comparison bases. Never use a stock/ETF proxy as futures technical evidence.
-5. **NQ / ES / YM HTF map:** Weekly context, Daily bias authority, 4H location, 1H/15m trigger context, protected swing, dealing range/EQ, premium/discount, liquidity draws, invalidation, and source screenshot timestamp. Separate each instrument; do not silently substitute broker CFDs for CME futures.
-6. **Leader / Laggard and SMT:** compare actual NQ/ES/YM charts when available. State what is observed, what cannot be verified, and how any ETF data only tests a broader thesis.
+5. **NQ / ES / YM HTF map, with the chart pack pictures:** Weekly context, Daily bias authority, 4H location, 1H/15m trigger context, protected swing, dealing range/EQ, premium/discount, liquidity draws, invalidation, and source screenshot timestamp. Separate each instrument; do not silently substitute broker CFDs for CME futures.
+6. **Relative strength — Leader / Laggard and SMT:** the table, SMT line and side-by-side picture from [relative strength](../../shared/relative-strength.md) for the trader's correlated group (not only NQ/ES/YM: gold traders get silver and platinum, FX traders their related pairs). State the anchor, any stand-in contract, markets left out as thin, and what cannot be verified. ETF data only tests a broader thesis.
 7. **Setup gate and grade:** evaluate Model B first, Model A second. Show category-by-category standards score, cap/veto, missing confirmations, current tradability, and risk percentage. When asked for before/after, lock the image-only baseline first and then show exactly which newly verified evidence changed the score; extra prose alone cannot change a grade.
 8. **Two execution scenarios:** one conditional long and one conditional short with location, liquidity event, M5 confirmation, M1 entry trigger, invalidation, first realistic target, cancellation, expected grade, and management plan. If a required field is missing, write `No trade yet`.
 9. **Forward outlook:** today/next session, 1–5 trading days, and Weekly. Give a base case, alternative, confirmation, invalidation, and confidence for each. Add a 3–12 month Long Arc only when a current causal bridge exists.
@@ -505,15 +512,16 @@ Use only three horizons: Today/next session, 1–5 days, and Weekly. For each, g
 
 ### 4) Leader / Laggard
 
-One table of no more than 5 rows:
+The relative-strength table from [relative strength](../../shared/relative-strength.md) for the trader's correlated group, at most 5 rows, strongest first:
 
-| Asset/Sector | Role | Why it matters | Confirm/Falsify |
+| Market | Since day open | Range position | Role |
 |---|---|---|---|
 
-Keep only leadership evidence that changes the thesis or NQ/ES/YM selection.
+Then one SMT line, one line on what it means for the trader's instrument, and the side-by-side picture with its caption.
 
 ### 5) HTF + Setup Grade
 
+- The chart pack pictures (at least the bias and the session timeframe), each with its one-line caption.
 - Weekly/Daily/4H context and liquidity draw in no more than 5 bullets.
 - M5/M1 gets one readiness line; no candle-by-candle detail unless explicitly requested.
 - Check Model B first, then Model A.
@@ -578,4 +586,4 @@ Read and apply [the AI Research Layer contract](references/ai-research-layer.md)
 
 Standalone briefings remain analysis-only: include the research/source ledger in the output and mark persistence N/A — not requested. When the trader asks to save, verify the saved Session record by reopening it.
 
-End the response with a compact **AI Research Check**: independent analysis; briefing/news/macro; evidence/notes; research persistence and verified links. Label each PASS / PARTIAL / BLOCKED; N/A requires a scope reason. Any omitted applicable requirement makes overall completion PARTIAL or BLOCKED. In tired mode, include one compact check within the five-bullet limit and state any deferred work.
+End the response with a compact **AI Research Check**: independent analysis; briefing/news/macro; chart pack (pictures shown, chart used and any stand-in); evidence/notes; research persistence and verified links. Label each PASS / PARTIAL / BLOCKED; N/A requires a scope reason. Any omitted applicable requirement makes overall completion PARTIAL or BLOCKED. In tired mode, include one compact check within the five-bullet limit and state any deferred work.
