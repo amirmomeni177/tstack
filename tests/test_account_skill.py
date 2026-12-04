@@ -23,7 +23,7 @@ class AccountSkillZips(unittest.TestCase):
                     files = set(contents)
                     folder = f"tstack-{skill}"
                     self.assertTrue(all(n.startswith(folder + "/") for n in files))
-                    for script in ("whatif.py", "levels.py", "render_chart.py", "relstrength.py"):
+                    for script in ("whatif.py", "levels.py", "render_chart.py", "relstrength.py", "save_mcp_screenshot.py"):
                         self.assertIn(f"{folder}/scripts/{script}", files)
                     skill_md = contents[f"{folder}/SKILL.md"].decode()
                     self.assertIn(f"name: {folder}\n", skill_md)

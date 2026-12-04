@@ -23,7 +23,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
-BUNDLED = ("shared", "playbooks", "scripts/whatif.py", "scripts/levels.py", "scripts/render_chart.py", "scripts/relstrength.py")
+BUNDLED = (
+    "shared",
+    "playbooks",
+    "scripts/whatif.py",
+    "scripts/levels.py",
+    "scripts/render_chart.py",
+    "scripts/relstrength.py",
+    "scripts/save_mcp_screenshot.py",
+)
 LINK = re.compile(r"\]\(([^)\s#]+)((?:#[^)]*)?)\)")
 FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 

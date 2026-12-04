@@ -67,18 +67,19 @@ python scripts/levels.py input.json --output levels.json
 python scripts/render_chart.py input.json levels.json --output chart.png --title "NQ via xyz:XYZ100 15m, 2026-12-03"
 ```
 
-Use `.png` (Pillow) wherever possible; `.svg` only where Pillow is missing. Present it as in step 6 and caption it like a screenshot.
+Use `.png` (Pillow) wherever possible; `.svg` only where Pillow is missing. Present it as in step 6 and caption it `Rendered from bars`.
 
 ## 6. Put the pictures in the reply
 
-`chart_screenshot` returns the PNG inside the tool result. Some apps show it there, but the reply itself cannot point at it, and in the Claude web and phone apps the image never becomes a file. So every picture must reach the chat as an image **file** you present or attach. Do this for each picture, by where you run:
+`chart_screenshot` returns a native PNG in an MCP image block. Treat capture and delivery as separate checks. An image is delivered when the trader can see it directly in the conversation, either embedded in the reply or rendered in a supported inline app view beside the briefing. Try these paths in order:
 
 | Where | How the picture reaches the chat |
 | --- | --- |
-| Claude Code, Cowork (the result names a saved file, such as `.../tool-results/...png`) | Copy that PNG into the outputs folder with a clear name (`nq-15m-levels.png`) and attach or present it. |
-| Claude web or phone app with code execution | Get the same chart's bars (`points`, or `chart_read`), run `levels.py`, then `render_chart.py ... --output nq-15m.png` (needs Pillow, which the sandbox has) into the outputs folder, and present the PNG file. The screenshot stays in the tool call as the live-chart view; the rendered PNG is the picture in the reply. |
-| No code execution | Say that the picture is in the expanded chart step above, and give the live chart link. |
+| The host exposes an image attachment or names the original PNG file | Attach the original image, or copy it to a user-visible output folder and embed it using the host's supported syntax. |
+| The host exposes raw MCP tool-result JSON to code and supports inline attachments | Export the exact PNG with [`save_mcp_screenshot.py`](../scripts/save_mcp_screenshot.py). Use `python scripts/save_mcp_screenshot.py result.json --output /mnt/data/nq-15m.png` on ChatGPT's file sandbox when available. After export succeeds, embed the existing file with `![NQ 15m](sandbox:/mnt/data/nq-15m.png)`. Other hosts use their own output folder and attachment syntax. |
+| An authorized OpenMarket app view is installed in Chat and renders the exact capture | Use the view for the same workspace after drawing readback. Confirm that the inline view was emitted and put the matching instrument/timeframe caption in the briefing. |
+| Only the model can see the screenshot | Mark the PNG capture as successful and inline image delivery as blocked. Do not invent a file path or a raw JSON export. Render from the same feed's bars only if the trader accepts a reconstruction, and label it `Rendered from bars`. |
 
-Never tell the trader that a picture cannot be shown before trying the row that fits. Never paste base64 into the reply.
+ChatGPT Chat and Work may expose different attachment tools. A skill cannot extract bytes from a model-only image or create an attachment capability. Never ask the model to transcribe the image or base64. A chart URL or hidden tool image alone never counts as delivery. When the trader specifically asks for native screenshots, keep the briefing incomplete until those same PNGs are delivered.
 
-For each picture: the image file, a one-line caption (instrument or proxy and why, timeframe, data time), what the trader should notice in it (one or two lines that point at the drawn marks), and the live chart link (`openmarket.xyz/chart/<id>`) so the trader can open it. Report anything that failed in the evidence gaps, with the rung that finally worked.
+For each delivered picture, include the image, a one-line caption with instrument, timeframe and data time, and one or two observations tied to the marks. Explain any proxy. Include a live chart link only if the trader wants it. Report delivery failures separately from capture failures.
