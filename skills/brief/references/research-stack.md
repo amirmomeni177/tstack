@@ -18,6 +18,14 @@ Read material articles or returned attributed excerpts; search hits and headline
 
 Other credible sources and structured data may fill factual gaps and add insight. They cannot be relabeled Reuters, News Corp, Bloomberg or FT, or turn an unavailable required source into Completed. Source availability never authorizes paywall bypass or unseen-content reconstruction.
 
+## Search and verify
+
+- Start with Reuters and the official source for each material fact. Check relevant market, macro, policy, energy and geopolitical developments. Use the responsible agency, exchange or issuer for releases, calendars and market facts. Use secondary calendars when primary timing is unavailable. Record Actual, Forecast, Previous and Revised Previous only when published. Require event timing and price evidence before attributing a market move to news.
+- Use at least four relevant WSJ search lanes: market tape, economy and rates, technology and earnings, global risk and energy, or valuation and positioning. Read the three to six highest-value accessible items when available and check each core News Corp outlet. Stop a lane after two consecutive searches add no material insight. Continue the other required lanes and passes.
+- For material editorial evidence, retain desk, publication or update time, claim, mechanism, evidence, horizon and contradiction or falsifier. Mark headline-only evidence and verify material claims independently. Prefer the primary record and newer observation in conflicts. Use authorized access and disclose meaningful disagreement.
+- For current briefings, when Alpaca is callable, check the market clock and QQQ, SPY and DIA snapshots. Use read-only data. Label the actual SIP or IEX feed and timestamp. Use Daily or intraday bars and up to five extra symbols to answer specific questions about breadth, sector leadership or risk, expanding only for a documented catalyst or divergence. Show Alpaca data when decision-relevant. ETFs supply cross-market context. Cboe or another direct source supplies cash VIX. Keep VIXY and UVXY labeled as futures products.
+- Keep direct links, observation and event times, timezone, units, comparison basis, feed and delay for material inputs. Delayed Nasdaq or FMP data cannot establish live market state. Use [source access and provenance](source-access.md) when a provider entitlement or partnership matters.
+
 ## Stability and fallback
 
 - Follow passes 1 → 2 → 3 → 4 → 5 on every Full Briefing. Never stop after the first usable bundle or silently switch to News Corp-only/outside-desk-only research.

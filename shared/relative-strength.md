@@ -61,7 +61,7 @@ Take the anchors and sessions from the playbook when it names them (for an FX tr
 
 ## 5. The picture
 
-On a scratch chart, put the leader and the laggard side by side: `chart_create` (`scratch: true`) with the leader, `chart_layout` `2H` (the free plan allows 2 panes; use `3H` only if the account allows it), `chart_symbol` with `chartIndex: 1` for the laggard. On each pane draw the SMT level as a flat `TrendLine` (`chartIndex` per pane), with a short label such as `PDH taken` or `PDH held · SMT` and both `color` and `fontColor` set; long labels get cut off at the right edge. Then one `chart_screenshot`, delivered as an image file as in [chart pack step 6](chart-pack.md#6-put-the-pictures-in-the-reply) (in the web and phone apps, render the leader's and laggard's bars with `render_chart.py` to PNG instead). Caption: the two markets (and stand-ins), the interval, the time, and the leader's and laggard's change.
+Create a scratch chart with the leader, set `chart_layout` to `2H` and set the laggard with `chart_symbol` at `chartIndex: 1`. Use `3H` only if the plan allows it and the third pane adds evidence. Draw the SMT level on each pane as a flat `TrendLine` with `color`, `fontColor` and a short label such as `PDH taken` or `PDH held`. Verify the marks and capture once with `chart_screenshot`. Apply [image delivery](chart-pack.md#6-put-the-pictures-in-the-reply). Caption the markets, stand-ins, interval, observation time and each market's change.
 
 ## 6. In the reply
 
