@@ -1,6 +1,6 @@
 # Briefing Presentation — approved Option B
 
-Apply this presentation to full and compact briefings. Keep research depth, source discipline, Daily authority, Model B first, setup gates, grades and risk unchanged. Do not shorten the full briefing by dropping analytical sections.
+Apply this presentation to full and compact briefings. Keep research depth and source discipline. The active playbook determines timeframe authority, setup order, grades and risk in every card. Do not shorten the full briefing by dropping analytical sections.
 
 ## YOUR SESSION AT A GLANCE
 
@@ -10,7 +10,7 @@ Keep this exact heading, field order, labels and one-line visual format. Values 
 # 🎯 YOUR SESSION AT A GLANCE
 
 🟩 Bias: [Daily bias + provisional qualification when needed]
-🟦 Preferred approach: [instrument + Model B/Model A or unconfirmed]
+🟦 Preferred approach: [instrument + active playbook setup or unconfirmed]
 🟨 Location: [4H zone/location; state missing evidence]
 ⛔ Permission: [No Trade yet / complete setup readiness]
 📊 Grade: [grade + raw score/100]
@@ -22,13 +22,13 @@ Bold field names and important values in the rendered report. Add date/session, 
 
 ## MARKET NOW — immediately after the session card
 
-Render this six-line card immediately after the session card and before THE BIG PICTURE in Full and Compact mode. Put the detailed source/freshness ledger after the analytical sections, with citations beside material claims throughout. Apply the Market Now evidence and entry gates in SKILL.md. Values below are placeholders, not signals or defaults.
+Render this six-line card immediately after the session card in Full and Compact mode. Follow it with the inline chart images and chart status, then THE BIG PICTURE. Put the detailed source/freshness ledger after the analytical sections, with citations beside material claims throughout. Use the active playbook's entry gates. Values below are placeholders.
 
 ```text
 ## 📡 MARKET NOW
 🟩/🟥/🟨/⛔ State: [Clear Long / Clear Short / Mixed / No Trade]
 📍 Doing now: [actual chart behavior + observation timestamp]
-🎯 Best market + model: [one instrument + Model B / qualified Model A]
+🎯 Best market + model: [one instrument + active playbook setup]
 ➡️ Expected next move: [preferred path → verified objective, while condition holds]
 🚦 Action: [Ready / Wait for confirmation / No Trade; entry, invalidation, first target, grade, risk when verified]
 ❌ Flips / cancels if: [condition; next event ET / local]

@@ -78,32 +78,37 @@ def shapes(bars_raw, levels: dict, title: str = "", keep: int = 160) -> list[tup
             x1 = PAD_L + plot_w if "right" in style.get("extendSides", []) else x_at(a["end"]["time"])
             yy = y(a["start"]["price"])
             out.append(("line", x0, yy, x1, yy, color, dash))
-            out.append(("text", x0 + 3, yy - 4, d.get("text", ""), color, 12, False, "start"))
+            label_x, align = (x0 - 3, "end") if x0 > W - PAD_R - 105 else (x0 + 3, "start")
+            label = d.get("text", "")
+            offset = 12 if label.startswith("exit ") else 4
+            out.append(("text", label_x, yy - offset, label, color, 12, False, align))
         elif d["tool"] == "VerticalLine":
             xx = x_at(a["point"]["time"])
             out.append(("line", xx, PAD_T, xx, PAD_T + plot_h, color, dash))
             out.append(("text", xx + 3, PAD_T + 12, d.get("text", ""), color, 12, False, "start"))
         elif d["tool"] in ("LongPosition", "ShortPosition"):
             x0, x1 = x_at(a["entry"]["time"]), x_at(a["stop"]["time"])
-            x1 = max(x1, x0 + slot * 4)
+            x1 = min(max(x1, x0 + slot * 4), W - PAD_R)
+            label_x, align = (x1 - 3, "end") if x1 > W - PAD_R - 105 else (x1 + 3, "start")
             entry = a["entry"]["price"]
             for role, fill in (("target", UP), ("stop", DOWN)):
                 if role in a:
                     y0, y1 = sorted((y(entry), y(a[role]["price"])))
                     out.append(("rect", x0, y0, x1 - x0, y1 - y0, fill, 0.2, None, False))
-                    out.append(("text", x1 + 3, y(a[role]["price"]) + 4, f'{role} {a[role]["price"]:,.2f}',
-                                fill, 12, False, "start"))
+                    out.append(("text", label_x, y(a[role]["price"]) + 4, f'{role} {a[role]["price"]:,.2f}',
+                                fill, 12, False, align))
             out.append(("line", x0, y(entry), x1, y(entry), TEXT, False))
-            out.append(("text", x1 + 3, y(entry) + 4, f"entry {entry:,.2f}", TEXT, 12, False, "start"))
+            out.append(("text", label_x, y(entry) + 4, f"entry {entry:,.2f}", TEXT, 12, False, align))
     for i, b in enumerate(bars):
         cx = PAD_L + slot * (i + 0.5)
         color = UP if b.c >= b.o else DOWN
         top, bot = y(max(b.o, b.c)), y(min(b.o, b.c))
         out.append(("line", cx, y(b.h), cx, y(b.l), color, False))
         out.append(("rect", cx - slot * 0.35, top, slot * 0.7, max(bot - top, 1), color, 1.0, None, False))
-    for i in range(0, len(bars), max(len(bars) // 8, 1)):
+    for i in range(0, len(bars), (len(bars) + 7) // 8):
         cx = PAD_L + slot * (i + 0.5)
-        out.append(("text", cx, H - 8, f'{bars[i].t.strftime("%m-%d %H:%M")}Z', "#777777", 12, False, "middle"))
+        align = "start" if cx < 50 else "middle"
+        out.append(("text", cx, H - 8, f'{bars[i].t.strftime("%m-%d %H:%M")}Z', "#777777", 12, False, align))
     out.append(("text", PAD_L, 20, title, TEXT, 15, True, "start"))
     return out
 
@@ -149,6 +154,7 @@ def to_png(items: list[tuple], path: str, scale: int = 2) -> None:
         return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + (alpha,)
 
     img = Image.new("RGBA", (W * scale, H * scale), (255, 255, 255, 255))
+    text_anchors = {"start": "ls", "middle": "ms", "end": "rs"}
     for s in items:
         layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
         draw = ImageDraw.Draw(layer)
@@ -169,7 +175,7 @@ def to_png(items: list[tuple], path: str, scale: int = 2) -> None:
         else:
             _, x, y, text, color, size, bold, anchor = s
             draw.text((x * k, y * k), text, fill=rgb(color), font=font(size, bold),
-                      anchor="ms" if anchor == "middle" else "ls")
+                      anchor=text_anchors[anchor])
         img = Image.alpha_composite(img, layer)
     img.convert("RGB").save(path, "PNG")
 

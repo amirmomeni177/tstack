@@ -2,7 +2,7 @@
 
 The trader should *see* each point the skill makes. Whenever a chart connector or a market-data connector is available, open the charts the playbook uses, draw what the playbook cares about, take screenshots and put them in the reply. A text-only levels table is the last fallback, never the plan.
 
-Never place, change or cancel an order, even when a connector offers it. Never edit or delete drawings on the trader's own named workspaces; work on scratch charts you create.
+Never place, change or cancel an order. Work on scratch charts unless the trader explicitly selected a matching workspace for the briefing. On that workspace, add only verified briefing marks and preserve existing drawings.
 
 ## 1. Decide what to draw from the playbook
 
@@ -21,7 +21,7 @@ Without a playbook, draw only neutral references: previous day high and low, the
 
 ## 2. Pick the instrument: the chart ladder
 
-Try each rung in order and stop at the first one that renders. Never stop at the first refusal. OpenMarket refuses both data and screenshots for CME, Cboe and OPRA markets such as NQ, ES and YM (`license_display_only`): do not retry them, take the next rung.
+Try each rung in order until one supplies both usable same-market evidence and a picture. OpenMarket can refuse candle reads and PNG capture for licensed markets such as CME, Cboe and OPRA (including NQ, ES and YM). When it does, continue to the next permitted rung.
 
 1. **The trader's preferred chart**, when their settings name one (see [trader settings](journal-schema.md#trader-settings), `Preferred charts`, such as their broker's NAS100 CFD), and the connector can render it.
 2. **The trader's own instrument**, when the connector can render it (crypto, a stock, a broker symbol the connector lists).
@@ -35,9 +35,7 @@ Try each rung in order and stop at the first one that renders. Never stop at the
    | YM (Dow) | `GATE_IO_FUTURES` `US30_USDT` | `VARIATIONAL_SWAP` `US30-SWAP` | `symbol_resolve "US30"` |
    | GC (gold), CL (oil) | `HYPERLIQUID_HIP3` `xyz:GOLD`, `xyz:CL` | `OKEX_SWAP` `XAU-USDT-SWAP` | `symbol_resolve` |
 
-   On 2026-12-03 `xyz:XYZ100` and the `INDICES_OTC` `US100` chart printed the same session high and low within 3 points, so the perpetual is a close stand-in for the index CFD.
-
-   Listings change: confirm a contract with `symbol_resolve` or `markets` (`symbolFilter`) before using it, and if it is gone, search `markets` for the index name (`US100`, `NAS100`, `US500`, `US30`) and take the most liquid row.
+   Listings change. Confirm the venue and contract with `symbol_resolve` or `markets`. Compare a stand-in using its own bars. A historical price match does not establish a transferable scale or a current basis.
 5. **No chart connector, or every rung refused:** pull the bars from any data source (a broker such as MT5, OpenMarket `points`) and draw the picture yourself with [`scripts/render_chart.py`](../scripts/render_chart.py) (step 5).
 6. **No bars at all:** say which sources failed and why, give the levels as text, and mark the pictures `Not available`.
 
@@ -54,7 +52,7 @@ Every picture names its instrument in its caption. For a stand-in, also say whic
 
 1. `chart_create` with `scratch: true`, the rung's `exchange` and `symbol`, and the timeframe. Use one scratch chart per timeframe. Keep each `url` for the reply.
 2. `chart_drawing_add` for every item in `drawings`. If one is refused, fix the field the error names once. Known quirks: `HorizontalRay` wants two anchors although its schema lists one (levels.py uses a flat `TrendLine` instead); `ArrowMarker` takes no text.
-3. `chart_screenshot` after all drawings, never between them. Three renders per 30 seconds: on `RATE_LIMITED` wait `retryAfterMs` and try once.
+3. Read back the workspace or drawing list and verify the pane, anchors and labels. Call `chart_screenshot` after all drawings. Three renders per 30 seconds: on `RATE_LIMITED` follow its retry guidance once.
 4. A screenshot shows about the newest 200 bars, and `chart_view` only moves an open browser tab. So pick the interval that puts what matters in view: 5m or 15m for the session, 1H or 4H for context, and for an older trade the smallest interval whose 200 bars reach back before its entry.
 5. Look at every picture before sending it: right instrument, labels readable, marks where the numbers say, nothing implying a trade the grade does not allow. Fix and reshoot at most once.
 

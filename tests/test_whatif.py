@@ -108,6 +108,15 @@ class Validation(unittest.TestCase):
     def test_no_bars_after_entry(self):
         self.check({"trade": LONG, "bars": bars((100, 101, 99, 100), start_minute=10)}, "no bars")
 
+    def test_late_bars_do_not_invent_first_exit(self):
+        self.check({"trade": LONG, "bars": bars((100, 121, 99, 120), start_minute=34),
+                    "scenarios": [{"target_r": 2}]}, "no bars cover the entry")
+
+    def test_declared_interval_exposes_evenly_missing_bars(self):
+        candles = bars((100, 101, 99, 100), (100, 101, 99, 100), (100, 121, 99, 120))
+        self.check({"trade": LONG, "bars": [candles[0], candles[2]], "bar_minutes": 1},
+                   "interval is inconsistent")
+
 
 class Cli(unittest.TestCase):
     def test_reads_stdin_and_reports_errors(self):

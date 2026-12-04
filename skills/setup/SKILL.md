@@ -1,43 +1,16 @@
 ---
 name: setup
-description: Set up a trader's tstack journal in their own Notion and write their trading strategy as a playbook that every other tstack skill reads. Interviews the trader or turns a written strategy, notes or screenshots into the playbook template, with any method, not only ICT. Also changes an existing playbook as a new version. Use for /tstack:setup, "set up my journal", "add my strategy", "write my playbook", or "change my playbook".
+description: Set up a Notion trading journal and turn any strategy into a versioned playbook. Use for /tstack:setup, journal setup, or creating or changing a playbook.
 argument-hint: "[journal | playbook] [strategy text or notes]"
 ---
 
 # Setup
 
-Everything lives in the trader's own Notion: the journal and the strategy. The other skills (`trade`, `review`, `brief`) read the strategy from there at run time, so the trader changes the strategy in one place.
+Use the [trader's language](../../shared/journal-schema.md#trader-settings) or the request language. Preserve rule IDs and market terms.
 
-Reply in the trader's language as set in [trader settings](../../shared/journal-schema.md#trader-settings); without a setting, use the language the trader writes in. Write the playbook in the language the trader wants it saved in; keep rule IDs and market terms as written.
+1. **Journal.** [Find and inspect it](../../shared/journal-schema.md#find-the-journal). Reuse its schema and show proposed additions before asking for approval. Never rename or delete existing properties. On authorization, create the parent and five related databases from the [schema](../../shared/journal-schema.md#setup). An explicit request to create a named test journal authorizes its creation. Reopen each database and confirm its fields and relations. If Notion is unavailable, supply the Markdown starter from the schema.
+2. **Settings.** In one message collect reply language, timezone and account currency. Optionally collect preferred chart symbols and related markets, suggesting the [comparison defaults](../../shared/relative-strength.md#1-pick-the-group). Accept “same as I write.” Store the settings on the journal page.
+3. **Playbook.** Read all supplied notes, rules and charts. Map them to the [template](../../shared/playbook-template.md) with stable rule IDs. Ask for gaps in this order: markets/timeframes, bias, setup sequence, exact entry, stop/invalidation, target/management, per-grade and daily risk, grades, vetoes and preparation. Keep undecided fields UNKNOWN. Tighten wording only to make rules testable and show changes. Never supply the trader's rules or risk. Offer [ICT Models B/A](../../playbooks/ict-models-b-a-v1.md) or [LCP](../../playbooks/lcp-v1.md) as examples if selected. Show the draft and UNKNOWNs before saving. For explicitly requested synthetic trials, write and label the fixture rules and risk inside the designated sandbox.
+4. **Versions.** After approval, create the playbook with status (Active or requested Draft), Version, Instruments and Effective From. For changes, read the current version and confirm the reason. Count distinct sessions against its change rule when based on recurring errors. Below threshold, record an observation unless the trader explicitly overrides it. Save Version + 1 with Supersedes and a changelog, then retire the prior version when the new one becomes active. Preserve the old rule body and historical trade links. Reopen both versions.
 
-## 1. Journal
-
-1. Look for the journal as described in [journal schema](../../shared/journal-schema.md#find-the-journal).
-2. If databases exist, list what is there and what tstack would add (for example Position ID, Exit Price, Playbook relation). Add properties only after the trader says yes, and never rename or delete theirs.
-3. If none exist, ask once: "Shall I create the tstack journal in your Notion?" On yes, create the parent page and the five databases from [the schema](../../shared/journal-schema.md#setup), with their relations. Reopen each and confirm the properties.
-4. Without Notion, explain the Markdown journal at the end of the schema and give the trader a starter file.
-
-5. **Trader settings.** Ask once for the reply language, timezone and account currency, and which chart they want to see for each market they trade (optional; a broker CFD name or "you pick"), and which correlated markets to compare for leader/laggard and SMT (optional; suggest the defaults in [relative strength](../../shared/relative-strength.md#1-pick-the-group) for their instrument), and save them as in [trader settings](../../shared/journal-schema.md#trader-settings). Accept "same as I write" for the language.
-
-## 2. Playbook
-
-Goal: one page per playbook version in the Playbooks database, its body in the [playbook template](../../shared/playbook-template.md).
-
-1. **Take what the trader already has.** A written strategy, notes, a course summary, screenshots of their rules, or an existing playbook page. Read it fully and map each statement into the template sections, giving each rule a stable ID.
-2. **Interview for the gaps,** a few questions at a time, in this order: markets and timeframes, how direction is decided, the setup checklist in order, the exact entry trigger, stop and invalidation, targets and management, risk per trade for each grade and per day (a number the trader chooses; never suggest a default), how an A setup differs from a B or C, when not to trade, and what to prepare before a session. Accept "not decided yet"; that section stays **UNKNOWN**.
-3. **Use the trader's words.** Tighten wording only to make a rule checkable, such as "a 15m close above the level", and show the trader every rule you reworded. Never add a rule, indicator, threshold or risk number they did not state.
-4. **Show the draft** with its rule IDs and the UNKNOWN list. Save only after the trader approves it.
-5. **Save** as a new page with `Status = Active` (or Draft if the trader says so), Version, Instruments and Effective From. Reopen it and confirm the body and properties.
-
-Examples the trader may start from: [ICT Models B/A](../../playbooks/ict-models-b-a-v1.md) and [LCP](../../playbooks/lcp-v1.md). Copy one only when the trader picks it, then adapt it with them.
-
-## 3. Changing a playbook
-
-1. Open the Active version and ask what changes and why.
-2. If the change comes from a repeated mistake, check the playbook's own change rule (section 10), such as 10 separate sessions, and show the count from the journal. If the bar is not met, record it as an observation and change nothing, unless the trader insists, which you note in the changelog.
-3. Write the new version as a new page: Version + 1, Supersedes set to the old page, a changelog line. Set the old page to Retired. Never edit the old version, because past trades were graded against it.
-4. Reopen both pages and confirm.
-
-## Receipt
-
-What was created or changed with links, the playbook name and version, the number of rules, and the UNKNOWN sections still open.
+Return links, playbook version, rule count and open UNKNOWNs.

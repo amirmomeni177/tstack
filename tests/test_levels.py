@@ -112,6 +112,16 @@ class Drawings(unittest.TestCase):
         exit_line = [d for d in by_name(result, "TrendLine") if d["text"].startswith("exit")][0]
         self.assertEqual((exit_line["text"], exit_line["anchors"][0]["price"]), ("exit 97", 107))
 
+    def test_unknown_stop_keeps_verified_entry_and_exit(self):
+        bars = hourly(40)
+        trade = {"side": "long", "entry_time": bars[30]["t"], "entry_price": 100,
+                 "exit_time": bars[31]["t"], "exit_price": 101}
+        result = levels.run({"bars": bars, "sessions": {}, "fvg": False, "trade": trade})
+        trade_lines = [d for d in by_name(result, "TrendLine") if d["text"].startswith(("entry", "exit"))]
+        self.assertEqual([d["text"] for d in trade_lines], ["entry 100", "exit 101"])
+        self.assertEqual(trade_lines[1]["anchors"][0]["time"], levels.ms(levels.parse_time(bars[31]["t"])))
+        self.assertEqual(by_name(result, "LongPosition"), [])
+
     def test_events_become_vertical_lines(self):
         bars = hourly(40)
         result = levels.run({"bars": bars, "sessions": {}, "events": [{"t": bars[35]["t"], "text": "CPI 08:30 ET"}]})
@@ -123,6 +133,20 @@ class Drawings(unittest.TestCase):
 
 
 class Render(unittest.TestCase):
+    def test_position_labels_and_shading_stay_left_of_price_axis(self):
+        bars = hourly(10)
+        trade = {"side": "long", "entry_time": bars[-2]["t"], "entry_price": 100,
+                 "stop": 99, "target": 102, "exit_time": bars[-1]["t"], "exit_price": 99}
+        result = levels.run({"bars": bars, "sessions": {}, "trade": trade})
+        shapes = render_chart.shapes(bars, result)
+        right = render_chart.W - render_chart.PAD_R
+        shade = [s for s in shapes if s[0] == "rect" and s[6] == 0.2]
+        self.assertEqual(len(shade), 2)
+        self.assertTrue(all(s[1] + s[3] <= right for s in shade))
+        labels = [s for s in shapes if s[0] == "text" and s[3].startswith(("stop", "entry", "target", "exit"))]
+        self.assertEqual(len(labels), 4)
+        self.assertTrue(all(s[1] <= right and s[-1] == "end" for s in labels))
+
     def test_svg_holds_candles_levels_and_position(self):
         bars = hourly(40)
         trade = {"side": "long", "entry_time": bars[30]["t"], "entry_price": 100, "stop": 99, "target": 102}

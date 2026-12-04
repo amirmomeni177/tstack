@@ -1,23 +1,16 @@
 ---
 name: review
-description: Weekly or monthly coaching review of the trader's journal. Rolls up results in R, ranks recurring behaviors, checks playbook compliance, runs what-ifs across trades, and proposes one focus for the next period. Use for /tstack:review, "weekly review", or "monthly review".
+description: Review weekly or monthly trading results, rule adherence, habits and replay scenarios. Use for /tstack:review, “weekly review,” or “monthly review.”
 argument-hint: "[week | month] [dates]"
 ---
 
 # Review
 
-A review reads the journal. It does not change past records. It saves one review record only when the trader asks.
+Scope dates, timezone, trader, account aliases, markets and live/demo/paper-replay mode. Read all matching [Trades and Sessions](../../shared/journal-schema.md). Deduplicate by account/source and position ID, or by the verified fallback identity. Never mix live outcomes with a synthetic journal. Leave Trade records intact. Save a single period record only on request, upserting by period and scope.
 
-1. **Set the sample.** Period (week or month, with dates and timezone), trader, account aliases, markets and mode (live, demo, paper replay). Pull every Trade and Session record in the period from the journal described in [journal schema](../../shared/journal-schema.md). Deduplicate by position ID. List records still at Needs Input, because their numbers are incomplete.
+- **Results.** Report trades, sessions, wins, losses, zeroes, total/average R and missing R. Use net when known and label gross-only cases so mixed bases are visible. List Needs Input records and screenshot-derived numbers. Split by market, version/setup, grade, direction and session.
+- **Behavior and adherence.** Use stored [mistake labels](../../shared/record-rules.md#mistakes-and-rule-changes) and [playbook versions](../../shared/playbook-loading.md). Count once per trade and per distinct session. Group rule IDs by playbook/version and report applicable, pass, fail, unknown and R when broken. Rank by frequency and signed R with denominators. Count all four decision/outcome classes. One or two sessions are exploratory.
+- **Replay.** Run the same `what-if` scenarios for comparable trades with M1 bars. Sum settled alternatives and show coverage per scenario. Flag ambiguous exits and exclude still-open valuations from settled totals. Use replay for outcome analysis.
+- **Change candidates.** Show each mistake's session count. At the playbook's threshold (default 10 distinct sessions), propose a version through `setup` after approval. Below threshold keep an observation.
 
-2. **Roll up results.** Trades, sessions, wins, losses, total R, average R, and missing-R count. Use net R where fees are known and say which basis each number uses. Keep real zero apart from missing. Split by market, playbook and setup, setup grade, direction and session.
-
-3. **Behavior patterns.** Use the mistake labels stored on each trade (see [record rules](../../shared/record-rules.md#mistakes-and-rule-changes)). Say which numbers rest on screenshot prices. Count each pattern once per trade and once per session. Rank by signed total R with sample sizes. Call anything from one or two sessions exploratory.
-
-4. **Playbook adherence.** Load each trade's playbook version as stored on the trade (see [load the active playbook](../../shared/playbook-loading.md)). Per rule ID: how many trades it applied to, passed, broke, and the total R of trades where it broke. Rank the rules broken most and the ones costing the most R. Count the decision classes: good/good, good/bad, bad/good, bad/bad. Keep trades graded under different playbooks or versions in separate tables.
-
-5. **What-if across trades.** For trades with 1m bars, run the `what-if` skill with the same scenarios on every trade and sum R per scenario. Report how many trades each total covers. This shows whether a stop or target habit is costing R. It is not a rule.
-
-6. **Rule candidates.** List each mistake with the number of separate sessions it appeared in. When it meets the playbook's own change rule (section 10; 10 sessions if it says nothing), propose it for the next playbook version and offer the `setup` skill to write that version after the trader approves. Below 10, keep it as an observation with its count.
-
-7. **Deliver.** In the trader's language (see [trader settings](../../shared/journal-schema.md#trader-settings)): the headline in three lines, the tables, the best and worst habit each with one example trade link, the rule candidate list, and one focus for the next period. For a monthly review, compare against the weekly reviews in that month.
+In the trader's language return a three-line headline, compact tables, best/worst habits with trade links, candidates and one measurable focus. Compare monthly against saved weekly reviews within the period. Reopen requested saves and link the verified record.

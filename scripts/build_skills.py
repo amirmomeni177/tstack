@@ -85,7 +85,10 @@ def build(skill: str, out: Path) -> Path:
     with tempfile.TemporaryDirectory() as tmp:
         stage = Path(tmp) / folder
         shutil.copytree(SKILLS / skill, stage)
-        for item in BUNDLED:
+        items = BUNDLED
+        if skill == "brief":
+            items += ("scripts/check_brief_chart.py",)
+        for item in items:
             src, dst = ROOT / item, stage / item
             dst.parent.mkdir(parents=True, exist_ok=True)
             (shutil.copytree if src.is_dir() else shutil.copy2)(src, dst)

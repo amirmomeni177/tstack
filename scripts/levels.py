@@ -242,16 +242,25 @@ def drawings(levels, bars, interval, events, trade, label, visible_bars=200):
         side = trade["side"].lower()
         shift = float(trade.get("basis", 0))  # stand-in chart price minus the traded instrument's
         t0 = parse_time(trade["entry_time"])
-        end = parse_time(trade["exit_time"]) if trade.get("exit_time") else t0 + interval * 6
-        end = max(end, t0 + interval * 2)
-        anchors = [{"role": "entry", "time": ms(t0), "price": float(trade["entry_price"]) + shift},
-                   {"role": "stop", "time": ms(end), "price": float(trade["stop"]) + shift}]
-        if trade.get("target") is not None:
-            anchors.append({"role": "target", "time": ms(end), "price": float(trade["target"]) + shift})
-        out.append({"tool": "LongPosition" if side in ("long", "buy") else "ShortPosition", "anchors": anchors})
-        if trade.get("exit_price") is not None and trade.get("exit_time"):
+        exit_time = parse_time(trade["exit_time"]) if trade.get("exit_time") else None
+        end = max(exit_time or t0 + interval * 6, t0 + interval * 2)
+        entry = float(trade["entry_price"])
+        if trade.get("stop") is None:
+            out.append(line(entry + shift, t0, end, f"entry {fmt(entry)}", BLUE))
+            out[-1]["style"]["extendSides"] = []
+            if trade.get("target") is not None:
+                target = float(trade["target"])
+                out.append(line(target + shift, t0, end, f"target {fmt(target)}", GREEN))
+                out[-1]["style"]["extendSides"] = []
+        else:
+            anchors = [{"role": "entry", "time": ms(t0), "price": entry + shift},
+                       {"role": "stop", "time": ms(end), "price": float(trade["stop"]) + shift}]
+            if trade.get("target") is not None:
+                anchors.append({"role": "target", "time": ms(end), "price": float(trade["target"]) + shift})
+            out.append({"tool": "LongPosition" if side in ("long", "buy") else "ShortPosition", "anchors": anchors})
+        if trade.get("exit_price") is not None and exit_time is not None:
             px = float(trade["exit_price"])
-            out.append(line(px + shift, end - interval * 2, end + interval * 2, f"exit {fmt(px)}", AMBER))
+            out.append(line(px + shift, exit_time, exit_time + interval * 2, f"exit {fmt(px)}", AMBER))
             out[-1]["style"]["extendSides"] = []
     return out
 

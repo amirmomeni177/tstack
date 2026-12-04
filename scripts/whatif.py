@@ -8,12 +8,15 @@ The input holds the trade, its bars and optional scenarios:
       "trade": {"side": "long", "entry_time": "2026-12-01T14:31:00Z",
                 "entry_price": "21000", "stop": "20980",
                 "exit_time": "2026-12-01T15:02:00Z", "exit_price": "21025"},
+      "bar_minutes": 1,
       "bars": [{"t": "2026-12-01T14:31:00Z", "o": "21000", "h": "21004",
                 "l": "20996", "c": "21002"}, ...],
       "scenarios": [{"name": "2R target", "target_r": "2"}, ...]
     }
 
 Prices are decimal text or numbers. Bar times are bar open times in UTC.
+Set bar_minutes to the known interval to detect missing bars even in uniformly
+spaced samples. Without it, the smallest spacing is used (one minute for a single bar).
 Without "scenarios" a default set runs. Every result is in R of the trade's
 original risk, |entry_price - stop|, so scenarios compare in one unit.
 
@@ -183,15 +186,8 @@ def default_scenarios(trade: Trade) -> list[dict]:
     ]
 
 
-def bar_seconds(bars: list[Bar]) -> timedelta:
-    gaps = [b.t - a.t for a, b in zip(bars, bars[1:])]
-    return min(gaps) if gaps else timedelta(minutes=1)
-
-
-def replay(trade: Trade, scenario: Scenario, bars: list[Bar]) -> dict:
+def replay(trade: Trade, scenario: Scenario, live: list[Bar]) -> dict:
     """Walk the bars from the entry bar forward and report the first exit."""
-    span = bar_seconds(bars)
-    live = [b for b in bars if b.t + span > trade.entry_time]
     d = trade.direction
     stop = scenario.stop
     flags: list[str] = []
@@ -239,8 +235,6 @@ def replay(trade: Trade, scenario: Scenario, bars: list[Bar]) -> dict:
                 stop = trade.entry
 
     if exit_reason is None:
-        if not live:
-            raise InputError("no bars cover the entry time or later")
         exit_reason, exit_price, exit_time = "open", live[-1].c, live[-1].t
         flags.append("data ended before an exit, valued at the last close")
 
@@ -264,8 +258,24 @@ def run(payload: dict) -> dict:
         raise InputError("input needs trade and bars")
     trade = parse_trade(payload["trade"])
     bars = parse_bars(payload["bars"])
+    if "bar_minutes" in payload:
+        minutes = number(payload["bar_minutes"], "bar_minutes")
+        try:
+            span = timedelta(minutes=float(minutes))
+        except OverflowError:
+            raise InputError("bar_minutes is too large") from None
+        if span <= timedelta(0):
+            raise InputError("bar_minutes must be positive")
+    else:
+        span = min((b.t - a.t for a, b in zip(bars, bars[1:])), default=timedelta(minutes=1))
+    live = [bar for bar in bars if bar.t + span > trade.entry_time]
+    if not live or live[0].t > trade.entry_time:
+        raise InputError("no bars cover the entry time")
+    for earlier, later in zip(live, live[1:]):
+        if later.t - earlier.t != span:
+            raise InputError(f"bar interval is inconsistent after {stamp(earlier.t)}")
     raw_scenarios = payload.get("scenarios") or default_scenarios(trade)
-    results = [replay(trade, parse_scenario(raw, trade), bars) for raw in raw_scenarios]
+    results = [replay(trade, parse_scenario(raw, trade), live) for raw in raw_scenarios]
     actual = None
     if trade.exit_price is not None:
         actual = {"exit_time": stamp(trade.exit_time) if trade.exit_time else None,

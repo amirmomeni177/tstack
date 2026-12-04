@@ -4,7 +4,7 @@ The journal holds five things: the trader's playbooks, sessions, trades, one res
 
 ## Find the journal
 
-1. Search the trader's Notion for databases named `Playbooks`, `Trading Sessions`, `Trades`, `Trade Research` and `Trading Reviews`, or close names such as `Trades (Execution Journal)`, `AI Research Layer` or `Weekly Reviews`, or the names the trader gave you.
+1. Honor the requested journal or parent first. Scope all searches and writes to it. Keep synthetic sessions, trade identities and reviews inside the designated sandbox. Otherwise search for `Playbooks`, `Trading Sessions`, `Trades`, `Trade Research` and `Trading Reviews`, or their local equivalents.
 2. Fetch each one's live schema. Use the property names you find, even when they differ from the table below. Map each field below to the closest existing property. Put anything with no matching property in the page body under a heading of the same name.
 3. If none exists, offer the `setup` skill, which creates them after the trader says yes.
 
@@ -60,6 +60,7 @@ One page per playbook version. The page body follows the [playbook template](pla
 | --- | --- | --- |
 | Name | title | `YYYY-MM-DD SESSION #n INSTRUMENT SIDE` |
 | Session | relation | Trading Sessions |
+| Account Alias | text | optional, use when the journal spans accounts |
 | Position ID | text | Broker position ID when known, the lookup key |
 | Instrument | text | Exact symbol as shown, such as `NQZ6` or `NAS100` |
 | Direction | select | Long, Short |
@@ -73,7 +74,7 @@ One page per playbook version. The page body follows the [playbook template](pla
 | Fees | number | |
 | P&L | number | in account currency |
 | Actual R | number | |
-| Price Source | select | screenshot, broker, trader |
+| Price Source | select | screenshot, broker, trader, synthetic |
 | Playbook | relation | Playbooks, the page in force at the trade |
 | Playbook Version | number | stored so a later version never regrades it |
 | Setup | text | the setup name from the playbook |
@@ -125,9 +126,9 @@ The source list goes in the page body, one line per source: link, publisher, tim
 ## Save
 
 1. Find the Session by Name. Create it if missing.
-2. Find the Trade: by Position ID when known, otherwise by Session, instrument, direction and entry time. When two could match, ask. Create only when none matches.
-3. Write the Trade, then its Trade Research record, and link them.
-4. Update the Session's Trades and Total R from its linked trades.
+2. Find the Trade by Position ID within its account/source, otherwise by Session, exact instrument, direction and entry time. When two could match, ask. Create only when none matches.
+3. Write the Trade, then find or create its single Trade Research entry by the Trade relation.
+4. Recalculate Session Trades and Total R from unique linked trades. Exclude unknown R from the sum and keep zero. If trades exist but none have known R, leave Total R blank.
 5. Reopen every record you changed and check the values landed. If a write's result was unclear, search again before retrying, so nothing is created twice.
 6. Status: `Needs Input` while the stop, the exit or an expected image is missing. `Ready for Review` when everything is in. Only the trader sets `Confirmed`.
 
