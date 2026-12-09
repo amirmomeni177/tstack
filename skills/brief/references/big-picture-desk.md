@@ -1,10 +1,10 @@
 # Big-Picture Desk
 
-Use this reference for every current daily briefing and for trade-journal context reconstruction. Its purpose is to turn the day's market facts into a strategic, enjoyable and falsifiable narrative without confusing commentary with evidence.
+Use this reference for research in every current daily briefing and for trade-journal context reconstruction. Its purpose is to turn the day's market facts into a strategic, enjoyable and falsifiable narrative without confusing commentary with evidence.
 
 ## Desired effect
 
-Reproduce the useful part of a Ryan McBeth-style explanation for markets: start with an observable event, expose the system behind it, connect incentives and constraints, show second- and third-order effects, and identify signposts that reveal where the system may be heading. Do not imitate his voice or treat military analysis as market evidence.
+Start with an observable event. Trace its effects on the trader's instruments and identify what would change the assessment. Use the US index examples only when relevant.
 
 The reader should finish with three layers:
 
@@ -93,7 +93,9 @@ Publish one independent narrative, never the internal disagreement table as sour
 - what may be underpriced;
 - three observable signposts for updating the view.
 
-## Storytelling contract
+## Storytelling for Full briefings only
+
+Default and Compact use only the decision-changing driver in the second bullet of [Briefing Presentation](briefing-presentation.md).
 
 Make the story enjoyable through clarity, tension and consequence—not exaggeration. A strong narrative should have:
 
@@ -106,7 +108,7 @@ Make the story enjoyable through clarity, tension and consequence—not exaggera
 
 Avoid dramatic metaphors that obscure mechanics. Never let an elegant story override contradictory data.
 
-For the user-approved briefing, apply [Briefing Presentation](briefing-presentation.md): write one compact market dispatch combining state and causal narrative. When a relevant historical mechanism adds explanatory value, research one episode, cite it, and state the important differences from today. Do not force an analogy, treat historical similarity as a forecast, or let it determine entry permission. End with an independent conditional assessment and observable signposts.
+For Full, apply [Briefing Presentation](briefing-presentation.md): write one compact market dispatch combining state and causal narrative. When a relevant historical mechanism adds explanatory value, research one episode, cite it, and state the important differences from today. Do not force an analogy, treat historical similarity as a forecast, or let it determine entry permission. End with an independent conditional assessment and observable signposts.
 
 ## Journal use and hindsight gate
 

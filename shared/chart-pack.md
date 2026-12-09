@@ -17,7 +17,7 @@ Read the active playbook first (see [load the active playbook](playbook-loading.
 
 Add the day's important fundamentals as time markers: each high-impact release or speech in the session (from the research step), labeled with its time and, when published, the consensus and prior, for example `CPI 08:30 ET · cons 0.3% · prior 0.4%`. Add a level the trader or a reliable source named (a weekly open, a gamma level) only with its source in the label.
 
-Without a playbook, draw only neutral references: previous day high and low, the Asia and London ranges, open FVGs on the entry timeframe, and the event markers. Say that the marks are not playbook-specific.
+For briefings, [check readiness](playbook-loading.md#briefing-readiness) before drawing. Outside a briefing, without a playbook draw only requested neutral references. Do not infer a trading method.
 
 ## 2. Pick the instrument: the chart ladder
 

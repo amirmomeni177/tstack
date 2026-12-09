@@ -43,3 +43,23 @@ class BriefChartTests(unittest.TestCase):
         result = check_receipt(self.receipt)
         self.assertEqual(result["status"], "BLOCKED")
         self.assertIn("Visual briefing incomplete", result["gaps"])
+
+    def test_synthetic_receipt_requires_verified_annotations_on_the_visible_image(self):
+        chart = dict(instrument="ALP", timeframe="5m", inline_verified=True,
+                     annotated=True, marks_verified=True)
+        receipt = dict(mode="synthetic", fixture_id="Opening Bell v1", execution_instrument="ALP",
+                       required_timeframes=["5m"], charts=[chart])
+        self.assertEqual(check_receipt(receipt), {"status": "SYNTHETIC_PASS", "gaps": []})
+        for change in (dict(instrument="BIR"), dict(timeframe="1m"), dict(annotated=False),
+                       dict(marks_verified=False), dict(inline_verified=False)):
+            with self.subTest(change=change):
+                result = check_receipt(dict(receipt, charts=[dict(chart, **change)]))
+                self.assertIn(result["status"], ("PARTIAL", "BLOCKED"))
+        split = [dict(chart, inline_verified=False), dict(chart, marks_verified=False)]
+        self.assertEqual(check_receipt(dict(receipt, charts=split))["status"], "PARTIAL")
+        self.assertEqual(check_receipt(dict(receipt, mode="live"))["status"], "PARTIAL")
+
+    def test_missing_fixture_or_unknown_mode_is_blocked_even_with_live_evidence(self):
+        for mode in ("synthetic", "other", None):
+            with self.subTest(mode=mode):
+                self.assertEqual(check_receipt(dict(self.receipt, mode=mode))["status"], "BLOCKED")

@@ -16,7 +16,7 @@ A short `Settings` section on the `Trading Journal` page, set by the trader (the
 - Timezone: a named zone such as `Europe/Berlin`.
 - Account currency.
 - Preferred charts (optional): the chart symbol the trader wants to see for each market, as the chart connector names it, such as `NQ: HYPERLIQUID_HIP3 xyz:XYZ100`. The [chart pack](chart-pack.md) tries it first.
-- Related markets (optional): the correlated markets to compare each day for leader, laggard and SMT, with any that move inversely, such as `XAUUSD: XAGUSD, XPTUSD; inverse DXY`. A playbook's own list wins; without either, [relative strength](relative-strength.md) uses defaults for the instrument.
+- Related markets (optional). Record the comparison group, inverse relationships, anchor or explicit opt-out. A playbook's own list wins. Offer [comparison examples](relative-strength.md) during setup. Only use SMT if the trader selects it.
 
 Skills reply in the set language; without one, in the language the trader writes in. Risk is not a setting here: it lives in each playbook's Risk section.
 

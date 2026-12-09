@@ -1,6 +1,6 @@
 # Relative strength: leader, laggard and SMT across correlated markets
 
-Every briefing tells the trader which of their correlated markets is leading and which is lagging today, and whether they disagree at the key highs and lows (SMT). It works for any market, not only indices: the group is built from the trader's own instrument.
+For a briefing, use only the confirmed comparison policy. An explicit opt-out ends this check with N/A. A missing or stale peer leaves the comparison unknown unless enough comparable markets remain. Use the playbook's anchor, interval and rules for ties. Never infer a trade from a ranking.
 
 ## 1. Pick the group
 
@@ -8,7 +8,7 @@ Use the first source that gives one:
 
 1. **The playbook.** Section 1 "Related markets" (see [the playbook template](playbook-template.md)), such as `NQ: ES, YM` or `XAUUSD: XAGUSD, XPTUSD; inverse DXY`.
 2. **Trader settings.** `Related markets` in [trader settings](journal-schema.md#trader-settings).
-3. **Defaults from the instrument.** Say they are defaults and the trader can change them with `/tstack:setup`.
+3. **Defaults from the instrument.** Offer these during setup. In briefings use defaults only when the trader accepts them.
 
 | Trader's instrument | Compare with | Inverse |
 | --- | --- | --- |
@@ -54,20 +54,20 @@ Take the anchors and sessions from the playbook when it names them (for an FX tr
 
 ## 4. Read it
 
-- **Leader / laggard** are today's facts, not a trade. A spread under about 0.2% between the leader and the laggard is `No clear leader`.
-- **Location-Strength:** stronger + discount = preferred long candidate; stronger + premium = wait for a pullback; weaker + discount = wait for proof; weaker + premium = preferred short candidate only with bearish confirmation; conflict = `WAIT`.
-- **SMT** is a divergence row where `taken_by` and `held_by` are both non-empty. It confirms a thesis the playbook already has; it never creates one, and a playbook that does not use SMT gets it as context only. Name the level and the markets: "NAS100 took the previous day high, SP500 held it: bearish SMT at PDH."
+- **Leader / laggard** are today's facts, not a trade. Use only the trader's minimum spread if set. Report exact ties as ties. If the requested anchor is unavailable, report Unknown rather than changing the comparison.
+- **Location-Strength** applies only if the trader defines that relationship. Follow their own entry rules.
+- **SMT** applies only when the playbook uses it. Check simultaneous reference levels with both taken_by and held_by present. Never infer a signal from this alone.
 - Bars from a stand-in (perp or CFD) make the result `Proxy-based`; say which contract stood in for which market.
 
 ## 5. The picture
 
-Create a scratch chart with the leader, set `chart_layout` to `2H` and set the laggard with `chart_symbol` at `chartIndex: 1`. Use `3H` only if the plan allows it and the third pane adds evidence. Draw the SMT level on each pane as a flat `TrendLine` with `color`, `fontColor` and a short label such as `PDH taken` or `PDH held`. Verify the marks and capture once with `chart_screenshot`. Apply [image delivery](chart-pack.md#6-put-the-pictures-in-the-reply). Caption the markets, stand-ins, interval, observation time and each market's change.
+When the playbook needs a comparison image, use a scratch layout with synchronized panels. Draw only the trader's reference levels. Verify the marks and follow [image delivery](chart-pack.md#6-put-the-pictures-in-the-reply). Identify the exact symbols, stand-ins, interval and time.
 
 ## 6. In the reply
 
-A table of up to five rows, strongest first:
+For Default and Compact, put the leader, laggard, basis and any material limitation in bullet three. Put images under bullet six. Stop here. Full may include a table of up to five rows, strongest first.
 
 | Market | Chart | Since day open | Since NY open | Range position | Role |
 | --- | --- | --- | --- | --- | --- |
 
-Then one line for SMT (or `No SMT at the reference levels`), one line on what it means for the trader's instrument under their playbook, the picture, and any market left out and why.
+Explain any material exclusions. Add a divergence line only when the method uses it.

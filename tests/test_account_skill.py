@@ -40,6 +40,25 @@ class AccountSkillZips(unittest.TestCase):
                                     parts.append(part)
                             self.assertIn("/".join(parts), files, f"{name} -> {target}")
 
+    def test_packed_brief_has_one_six_bullet_default_and_offline_interview(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with zipfile.ZipFile(build_skills.build("brief", Path(tmp))) as bundle:
+                def read(name):
+                    return bundle.read("tstack-brief/" + name).decode()
+                main = read("SKILL.md")
+                self.assertIn("shared/playbook-loading.md#briefing-readiness", main)
+                self.assertIn("## Briefing readiness", read("shared/playbook-loading.md"))
+                self.assertIn("## Strategy interview", read("shared/playbook-template.md"))
+                presentation = read("references/briefing-presentation.md")
+                default = presentation.split("## Full only")[0]
+                bullets = [line for line in default.splitlines() if line.startswith("- ")]
+                self.assertEqual([line.split()[1] for line in bullets],
+                                 ["📊", "📰", "🥇", "📈", "🎯", "🖼️"])
+                for line in bullets[3:5]:
+                    self.assertEqual(re.findall(r"#\d+", line), ["#1", "#2"])
+                self.assertIn("No Trade", default)
+                self.assertIn("Visual briefing incomplete", default)
+
 
 if __name__ == "__main__":
     unittest.main()

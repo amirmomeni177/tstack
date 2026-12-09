@@ -11,11 +11,19 @@ RESULTS = {"passed", "blocked", "unavailable"}
 
 def check_receipt(receipt):
     gaps = []
-    providers = receipt["providers"]
-    for name in sorted(PROVIDERS | providers.keys()):
-        check = providers.get(name, {})
-        if check.get("status") not in RESULTS or not check.get("detail"):
-            gaps.append(f"{name}: provider check missing")
+    mode = receipt.get("mode", "live")
+    if mode == "synthetic":
+        fixture = receipt.get("fixture_id")
+        if not isinstance(fixture, str) or not fixture.strip():
+            return {"status": "BLOCKED", "gaps": ["Synthetic fixture ID missing"]}
+    elif mode == "live":
+        providers = receipt.get("providers", {})
+        for name in sorted(PROVIDERS | providers.keys()):
+            check = providers.get(name, {})
+            if check.get("status") not in RESULTS or not check.get("detail"):
+                gaps.append(f"{name}: provider check missing")
+    else:
+        return {"status": "BLOCKED", "gaps": ["Unknown chart receipt mode"]}
 
     instrument = receipt["execution_instrument"]
     timeframes = set(receipt["required_timeframes"])
@@ -24,19 +32,28 @@ def check_receipt(receipt):
 
     charts = receipt["charts"]
     visible = [chart for chart in charts if chart.get("inline_verified") is True]
-    verified_marks = [chart for chart in charts if chart.get("openmarket_readback") is True]
+    if mode == "synthetic":
+        verified_marks = [chart for chart in visible if chart.get("annotated") is True
+                          and chart.get("marks_verified") is True and chart.get("instrument") == instrument]
+        drawing_source = "synthetic"
+        passed = "SYNTHETIC_PASS"
+    else:
+        verified_marks = [chart for chart in charts if chart.get("openmarket_readback") is True]
+        drawing_source = "OpenMarket"
+        passed = "PASS"
     exact_visible = {chart["timeframe"] for chart in visible if chart.get("instrument") == instrument}
     exact_drawn = {chart["timeframe"] for chart in verified_marks if chart.get("instrument") == instrument}
     gaps.extend(f"{frame}: exact-market image missing" for frame in sorted(timeframes - exact_visible))
-    gaps.extend(f"{frame}: exact-market OpenMarket drawings unverified" for frame in sorted(timeframes - exact_drawn))
+    gaps.extend(f"{frame}: exact-market {drawing_source} drawings unverified" for frame in sorted(timeframes - exact_drawn))
 
     originals = set(receipt.get("originals_required", []))
-    annotated = {chart.get("original_ref") for chart in visible if chart.get("annotated") is True}
+    attachments = verified_marks if mode == "synthetic" else visible
+    annotated = {chart.get("original_ref") for chart in attachments if chart.get("annotated") is True}
     gaps.extend(f"{original}: annotated original missing" for original in sorted(originals - annotated))
 
     if not visible:
         gaps.append("Visual briefing incomplete")
-    status = "PASS" if not gaps else "PARTIAL" if visible or verified_marks else "BLOCKED"
+    status = passed if not gaps else "PARTIAL" if visible or verified_marks else "BLOCKED"
     return {"status": status, "gaps": gaps}
 
 

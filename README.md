@@ -9,7 +9,7 @@ The same skills run on the computer in Claude Code and in the Claude phone, desk
 | Skill | Claude Code | What it does |
 | --- | --- | --- |
 | setup | `/tstack:setup` | Creates the journal in your Notion and writes your strategy as a playbook, from your notes or by interview. Changes make a new version. |
-| brief | `/tstack:brief` | Pre-session briefing: news and research stack, cross-asset checks, event risk, and setups from your playbook, with chart screenshots that mark the playbook's levels, zones and the day's releases, plus leader/laggard and SMT across your correlated markets. |
+| brief | `/tstack:brief` | Checks setup first. Shows six bullets with charts and two ranked slots across all markets. Ask for Full to expand the evidence. |
 | trade | `/tstack:trade` | Journals one trade from a screenshot and a note, or a position ID. Checks it rule by rule against your playbook, researches the day, saves it and returns a receipt. |
 | what-if | `/tstack:what-if` | Replays a closed trade with other stops, targets, breakeven or time rules, in R, with [scripts/whatif.py](scripts/whatif.py). From a screenshot alone it gives a labeled estimate. |
 | review | `/tstack:review` | Weekly or monthly review: results in R, adherence per playbook rule, habits, what-if totals, and rule candidates. |
@@ -31,7 +31,11 @@ In the Claude apps, ask in plain words ("journal this trade", "daily briefing", 
 python scripts/build_skills.py
 ```
 
-**Both:** connect Notion. Then run setup (`/tstack:setup`, or "set up my trading journal" in the app).
+## First briefing
+
+Run `/tstack:setup` or start with `/tstack:brief`. Bring notes or one example of a trade you would take. Setup asks up to three related questions at a time, tests a near miss and waits for your approval. Use Notion or a confirmed Markdown playbook. Existing complete strategies skip the interview.
+
+The default briefing shows day rating and bias, key drivers, strongest and weakest markets, two setups total, their grades, risk and invalidation, and annotated charts. Both setups may point the same way. An empty slot says No Trade with zero risk. A missing image is flagged in the chart bullet. The selected playbook controls terminology and sizing. See [briefing readiness](shared/playbook-loading.md#briefing-readiness).
 
 ## Where things live
 
