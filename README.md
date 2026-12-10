@@ -37,6 +37,14 @@ Run `/tstack:setup` or start with `/tstack:brief`. Bring notes or one example of
 
 The default briefing shows day rating and bias, key drivers, strongest and weakest markets, two setups total, their grades, risk and invalidation, and annotated charts. Both setups may point the same way. An empty slot says No Trade with zero risk. A missing image is flagged in the chart bullet. The selected playbook controls terminology and sizing. See [briefing readiness](shared/playbook-loading.md#briefing-readiness).
 
+## Explain your decisions
+
+- `/tstack:setup Grill me on my setup.` Walk through a valid signal and a near miss.
+- `/tstack:trade Grill me on this trade.` Reconstruct what you knew at entry and why you managed it as you did. Add “journal it” to save the trade.
+- `/tstack:brief Challenge my session thesis.` Explain your evidence and what would change your mind. Add “then give me the briefing” for the six-bullet report.
+
+The interview is built into TStack and works in the standalone skill packages.
+
 ## Where things live
 
 | Piece | Where |

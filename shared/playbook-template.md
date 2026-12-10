@@ -6,7 +6,7 @@ Give every rule a stable ID so reviews can track it across trades. Leave undecid
 
 ## Strategy interview
 
-Use short Grill Me rounds. Read the trader's notes, charts, settings and existing rules first. Ask one to three numbered questions per round, only about gaps whose prerequisites are settled. Wait for the reply, update the draft, then choose the next questions. Offer a yes/no interpretation only when the trader's own words support it. Never recommend a risk value or import another method.
+Use the shared [interview rounds](trader-interview.md#run-a-round). Read the existing settings before asking for decisions.
 
 1. **Start with one setup.** Ask what they trade, when, and how they recognize a valid example. Establish the method from their explanation. A strategy name alone is insufficient.
 2. **Follow the setup in order.** Ask what determines the day rating and direction, what must happen first, and what permits entry. Unpack vague terms. For example, “Does a wick count, or must the bar close beyond the level? On which timeframe?”

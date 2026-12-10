@@ -1,6 +1,6 @@
 ---
 name: brief
-description: Run a six-bullet daily or premarket briefing for any trading strategy. Require setup first, rank two setups across all markets and show annotated charts. Use for /tstack:brief or a requested briefing.
+description: Run a six-bullet daily or premarket briefing for any trading strategy. Require setup first, rank two setups across all markets and show annotated charts. Use for /tstack:brief or a request to explain or challenge a session thesis.
 argument-hint: "[session] [markets or charts] [Full for details]"
 ---
 
@@ -11,6 +11,8 @@ Use the [trader's language](../../shared/journal-schema.md#trader-settings) and 
 ## Setup first
 
 Before market work, check [Briefing readiness](../../shared/playbook-loading.md#briefing-readiness) for the requested session and instruments. Only **Ready** proceeds. For **Missing** or **Incomplete**, start the `setup` skill and ask only the next unresolved questions. For **Ambiguous**, ask which matching playbook to use and check it again. Stop before research, drawing, grading or printing a placeholder briefing. If setup is unavailable, run the embedded [strategy interview](../../shared/playbook-template.md#strategy-interview). Recheck after confirmation, then resume the original request.
+
+When the trader asks to explain their own briefing or stress-test a session thesis, use the [briefing interview](../../shared/trader-interview.md#briefing). A request to explain TStack's published reasoning calls for a direct answer. Respect tired mode throughout.
 
 ## Build one decision
 

@@ -1,12 +1,14 @@
 ---
 name: trade
-description: Journal one trade from a screenshot, notes or a broker position ID. Reconcile fills, grade the decision against the saved playbook, replay alternatives, and verify Notion records. Use for /tstack:trade or “journal this trade.”
+description: Journal one trade from a screenshot, notes or a broker position ID. Reconcile fills, grade the decision against the saved playbook, replay alternatives, and verify Notion records. Use for /tstack:trade or requests to journal, explain or stress-test a trade.
 argument-hint: "[screenshot, position ID, or notes] [playbook]"
 ---
 
 # Trade
 
 Use the [trader's language](../../shared/journal-schema.md#trader-settings). Keep detail in the record and gaps UNKNOWN. Apply [record rules](../../shared/record-rules.md) and any installed stricter trading-journaling rules.
+
+For an explicit request to explain or stress-test a trade, use the [trade interview](../../shared/trader-interview.md#trade). Only resume journaling if the trader also requested it. Ordinary journal requests use the intake below.
 
 1. **Intake.** Keep one packet with exact symbol, account alias (never number), side, zoned times, prices, size, position/deal IDs, stop, targets, partials, stop moves, fees, gross/net P&L, evidence sources, playbook/version, notes and gaps. Capture chart interval, timestamp and labels. Mark retrospective images. Ask once for unrecoverable essentials (original stop, exit, date/session, or playbook ambiguity). If identity is too incomplete for a unique save, return a draft.
 2. **Fills.** Read-only. For MT5 use `get_trading_history_positions` and `get_trading_history_orders`, or `get_trading_open_positions` for open trades. Preserve the broker server timezone. Use the cTrader statement when supplied. Match by ID and account. Ask on ambiguous matches. Without broker evidence use screenshot or trader values and label each source. Label supplied synthetic fills and use only their designated journal.

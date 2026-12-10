@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Interview a trader about any strategy and confirm a versioned playbook before the first briefing. Use for /tstack:setup, journal setup, or creating, completing or changing a playbook in Notion or Markdown.
+description: Interview a trader about any strategy and confirm a versioned playbook before the first briefing. Use for /tstack:setup, journal setup, “grill me on my setup,” or creating, completing or changing a playbook in Notion or Markdown.
 argument-hint: "[journal | playbook] [strategy text or notes]"
 ---
 
